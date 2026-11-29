@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#1B3971">
+    <title>Page Not Found | StartCare PPEC</title>
+
+    <link rel="icon" type="image/svg+xml" href="/assets/images/Logo.svg?v=20261129">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+                var savedLang = localStorage.getItem('lang');
+                if (savedLang === 'es' || savedLang === 'en') {
+                    document.documentElement.lang = savedLang;
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style>
+        :root,
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --brand-navy: #1B3971;
+            --brand-blue: #4F7CC3;
+            --brand-sky-soft: #EEF4FD;
+            --brand-coral: #F2705C;
+            --brand-coral-accessible: #D44A36;
+            --brand-coral-hover: #BA3B29;
+            --brand-sage-accessible: #3B6852;
+            --brand-sage-soft: #EFF6F2;
+            --bg-base: #FAFBFC;
+            --bg-surface: #FFFFFF;
+            --text-heading: #11254A;
+            --text-main: #2D3B4E;
+            --text-muted: #526277;
+            --border: #E2E9F2;
+            --border-strong: #CBD6E6;
+            --shadow-md: 0 12px 32px rgba(17, 37, 74, 0.08);
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --brand-navy: #8DB6F8;
+            --brand-blue: #6FA0EA;
+            --brand-sky-soft: #17263D;
+            --brand-coral: #F58472;
+            --brand-coral-accessible: #E05A47;
+            --brand-coral-hover: #F2705C;
+            --brand-sage-accessible: #A4C8B4;
+            --brand-sage-soft: rgba(144, 176, 158, 0.14);
+            --bg-base: #0D1522;
+            --bg-surface: #142033;
+            --text-heading: #F3F7FC;
+            --text-main: #D7E2F0;
+            --text-muted: #9DB0C9;
+            --border: #233552;
+            --border-strong: #31486D;
+            --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background:
+                radial-gradient(circle at 85% 18%, rgba(181, 208, 248, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 12% 82%, rgba(242, 112, 92, 0.1) 0%, transparent 42%),
+                var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        :root[data-theme="dark"] body {
+            background:
+                radial-gradient(circle at 85% 18%, rgba(79, 124, 195, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 12% 82%, rgba(242, 112, 92, 0.09) 0%, transparent 42%),
+                var(--bg-base);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--brand-blue);
+            outline-offset: 2px;
+        }
+
+        /* Header */
+        .topbar {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .brand img {
+            width: 40px;
+            height: 41px;
+            display: block;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--brand-navy);
+            line-height: 1.05;
+        }
+
+        :root[data-theme="dark"] .brand-name {
+            color: #FFFFFF;
+        }
+
+        .brand-sub {
+            font-size: 0.62rem;
+            letter-spacing: 0.34em;
+            color: var(--brand-blue);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-toggle {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-heading);
+            height: 2.3rem;
+            padding: 0 0.85rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-toggle:hover {
+            background-color: var(--brand-sky-soft);
+            border-color: var(--brand-blue);
+        }
+
+        /* Main Card */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem 3rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 580px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .error-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            background-color: var(--brand-sage-soft);
+            color: var(--brand-sage-accessible);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .error-code {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(4rem, 12vw, 5.75rem);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--brand-navy);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .error-code span {
+            color: var(--brand-coral);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.55rem, 3.8vw, 2.1rem);
+            color: var(--text-heading);
+            line-height: 1.25;
+            margin-bottom: 0.9rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 440px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.85rem 1.7rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--brand-coral-accessible);
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(212, 74, 54, 0.26);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-coral-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brand-navy);
+            border-color: var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brand-navy);
+            color: #FFFFFF;
+            border-color: var(--brand-navy);
+        }
+
+        :root[data-theme="dark"] .btn-outline {
+            color: var(--text-heading);
+        }
+
+        :root[data-theme="dark"] .btn-outline:hover {
+            background-color: var(--brand-blue);
+            border-color: var(--brand-blue);
+            color: #FFFFFF;
+        }
+
+        .quick-help {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .quick-help a {
+            color: var(--brand-blue);
+            font-weight: 600;
+        }
+
+        .quick-help a:hover {
+            color: var(--brand-coral-accessible);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 2.25rem 1.4rem;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="brand" aria-label="StartCare PPEC Home">
+            <img src="/assets/images/Logo.svg?v=20261129" alt="" width="40" height="41" aria-hidden="true">
+            <span class="brand-text">
+                <span class="brand-name">StartCare</span>
+                <span class="brand-sub">P P E C</span>
+            </span>
+        </a>
+        <div class="actions">
+            <button id="langToggle" type="button" class="btn-toggle" aria-label="Switch language to Spanish">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span id="langLabel">ES</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card" aria-labelledby="notFoundHeading">
+            <span class="error-pill" data-i18n="pill">Error 404</span>
+            <div class="error-code" aria-hidden="true">4<span>0</span>4</div>
+            <h1 id="notFoundHeading" data-i18n="title">We Couldn't Find That Page</h1>
+            <p class="lead" data-i18n="desc">The page you are looking for may have been moved or no longer exists. You can return to our home page or reach our bilingual team directly.</p>
+
+            <div class="btn-group">
+                <a href="/" class="btn btn-primary" data-i18n="btnHome">Back to Home</a>
+                <a href="/#contact" class="btn btn-outline" data-i18n="btnContact">Contact Us</a>
+            </div>
+
+            <div class="quick-help">
+                <span data-i18n="needHelp">Need immediate assistance? Call or WhatsApp</span>
+                <a href="tel:+19413406868">+1 (941) 340-6868</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="currentYear"></span> StartCare PPEC. <span data-i18n="rights">All rights reserved.</span></p>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = String(new Date().getFullYear());
+            }
+
+            var dict = {
+                en: {
+                    _title: 'Page Not Found | StartCare PPEC',
+                    pill: 'Error 404',
+                    title: "We Couldn't Find That Page",
+                    desc: 'The page you are looking for may have been moved or no longer exists. You can return to our home page or reach our bilingual team directly.',
+                    btnHome: 'Back to Home',
+                    btnContact: 'Contact Us',
+                    needHelp: 'Need immediate assistance? Call or WhatsApp',
+                    rights: 'All rights reserved.'
+                },
+                es: {
+                    _title: 'Página No Encontrada | StartCare PPEC',
+                    pill: 'Error 404',
+                    title: 'No Pudimos Encontrar Esa Página',
+                    desc: 'Es posible que la página que buscas haya sido movida o ya no exista. Puedes volver al inicio o comunicarte directamente con nuestro equipo bilingüe.',
+                    btnHome: 'Volver al Inicio',
+                    btnContact: 'Contáctanos',
+                    needHelp: '¿Necesitas ayuda inmediata? Llama o escribe por WhatsApp al',
+                    rights: 'Todos los derechos reservados.'
+                }
+            };
+
+            var currentLang = 'en';
+            try {
+                var saved = localStorage.getItem('lang');
+                if (saved === 'es' || saved === 'en') currentLang = saved;
+            } catch (e) {}
+
+            var langToggle = document.getElementById('langToggle');
+            var langLabel = document.getElementById('langLabel');
+
+            function applyLang(lang) {
+                if (!dict[lang]) return;
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                document.title = dict[lang]._title;
+                try { localStorage.setItem('lang', lang); } catch (e) {}
+                if (langLabel) langLabel.textContent = lang === 'en' ? 'ES' : 'EN';
+                if (langToggle) {
+                    langToggle.setAttribute(
+                        'aria-label',
+                        lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'
+                    );
+                }
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var key = el.getAttribute('data-i18n');
+                    if (dict[lang][key]) el.textContent = dict[lang][key];
+                });
+            }
+
+            applyLang(currentLang);
+
+            if (langToggle) {
+                langToggle.addEventListener('click', function () {
+                    applyLang(currentLang === 'en' ? 'es' : 'en');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

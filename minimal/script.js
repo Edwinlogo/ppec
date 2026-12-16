@@ -5,8 +5,10 @@
 // ==========================================================================
 const i18n = {
     en: {
-        '_meta.title': 'StartCare PPEC | Minimalist Family Guide — Sarasota, FL',
-        '_meta.description': 'State-licensed Prescribed Pediatric Extended Care (PPEC) in Sarasota, FL. Skilled nursing, therapies, and hands-on Medicaid & insurance support for families. English, Español & Português.',
+        '_meta.title.home': 'StartCare PPEC | Minimalist Family Guide — Sarasota, FL',
+        '_meta.title.services': 'Services & Eligibility | StartCare PPEC — Sarasota, FL',
+        '_meta.title.contact': 'Contact & Tours | StartCare PPEC — Sarasota, FL',
+        '_meta.description': 'State-licensed Prescribed Pediatric Extended Care (PPEC) in Sarasota, FL. Skilled nursing, therapies, and Medicaid & insurance guidance for families.',
         'a11y.skip': 'Skip to main content',
         'menu.tapHint': 'Menu',
         'menu.close': 'Close',
@@ -17,12 +19,12 @@ const i18n = {
         'nav.eligibility': 'Eligibility',
         'nav.steps': 'Enrollment',
         'nav.contact': 'Contact',
+        'nav.backHome': '← Back to Home',
 
-        'hero.eyebrow': 'Sarasota, FL · English · Español · Português',
         'hero.title': 'Pediatric medical care & therapies, simplified for your family.',
         'hero.lead': 'A state-licensed PPEC day center offering skilled nursing, integrated therapies, and hands-on insurance guidance for medically complex children ages 0–20.',
         'hero.ctaPrimary': 'Schedule a Visit',
-        'hero.ctaSecondary': 'Insurance & Coverage',
+        'hero.ctaServices': 'Explore Services',
         'hero.fact1Label': 'Coverage',
         'hero.fact1Val': 'Medicaid & Plans',
         'hero.fact2Label': 'Care Team',
@@ -33,23 +35,40 @@ const i18n = {
         'hero.slide2': 'Warm, safe developmental play with peers',
         'hero.slide3': 'Physical, occupational, speech & respiratory care on site',
 
-        'families.kicker': 'For Families & Insurance',
-        'families.title': 'We help you navigate insurance so your child gets care.',
-        'families.desc': 'Paperwork should never stand between a child and skilled medical support. As a licensed Florida PPEC center, our team guides parents through coverage checks, Medicaid questions, and physician authorizations without the stress.',
+        'families.kicker': 'Insurance & Families',
+        'families.title': 'We help with your insurance.',
+        'families.desc': 'Florida Medicaid and qualifying plans typically cover PPEC nursing, therapies, and transport at no direct cost to eligible families.',
         'families.calloutTag': 'No-Cost Coverage for Eligible Families',
-        'families.calloutText': 'Qualifying children with Florida Medicaid or approved managed care plans can receive full PPEC nursing, on-site therapies, and coordinated medical transportation with zero out-of-pocket fees.',
-        'families.calloutLink': 'Ask our Family Coordinator on WhatsApp →',
+        'families.calloutText': 'Our coordinators verify coverage, assist with Medicaid steps, and manage approvals for you.',
+        'families.calloutLink': 'Ask on WhatsApp →',
         'families.p1Title': 'Medicaid & Benefits Guidance',
-        'families.p1Desc': "Don't have Medicaid yet or unsure about waivers? We walk your family through applications, renewals, and benefit options.",
+        'families.p1Desc': 'Step-by-step help with Medicaid applications, renewals, and waiver questions.',
         'families.p2Title': 'We Handle Authorizations',
-        'families.p2Desc': 'Our admissions team communicates directly with your pediatrician and insurance plan to request orders and track approvals.',
+        'families.p2Desc': 'We work directly with your pediatrician and health plan to secure approvals.',
         'families.p3Title': 'Coordinated Transportation',
-        'families.p3Desc': 'Safe, reliable daily rides coordinated for eligible families so getting to and from the center is effortless.',
-        'families.p4Title': 'Support in Your Language',
-        'families.p4Desc': 'Clear communication and family education in English, Spanish, and Portuguese so you always feel heard and confident.',
+        'families.p3Desc': 'Safe daily rides coordinated for eligible families to and from the center.',
+
+        'steps.kicker': 'Getting Started',
+        'steps.title': 'From First Call to Welcome Day',
+        'steps.s1Title': 'Connect & Tour',
+        'steps.s1Desc': 'Call, WhatsApp, or visit our Sarasota center to ask about care or insurance.',
+        'steps.s2Title': 'Records & Assessment',
+        'steps.s2Desc': 'We request medical records with your consent and do a gentle nursing review.',
+        'steps.s3Title': 'Care Plan & Doctor Sign-Off',
+        'steps.s3Desc': 'Our RN drafts a personalized Plan of Care and coordinates with your pediatrician.',
+        'steps.s4Title': 'Approval & Start Date',
+        'steps.s4Desc': "We submit insurance authorizations and schedule your child's welcome day.",
+
+        'homeLinks.servicesKicker': 'Clinical Care',
+        'homeLinks.servicesTitle': 'Explore Services & Eligibility →',
+        'homeLinks.servicesDesc': 'Skilled nursing, PT, OT, speech, respiratory care, and who qualifies.',
+        'homeLinks.contactKicker': 'Next Step',
+        'homeLinks.contactTitle': 'Contact & Schedule a Tour →',
+        'homeLinks.contactDesc': 'Message us on WhatsApp, email our team, or get Sarasota directions.',
 
         'services.kicker': 'All Under One Roof',
         'services.title': 'Clinical & Therapy Services',
+        'services.pageDesc': "Coordinated pediatric nursing, therapies, and developmental support tailored to each child's care plan.",
         'services.s1Title': 'Skilled Nursing',
         'services.s1Desc': 'Continuous RN & LPN care: medications, feeding tubes, tracheostomy, oxygen and seizure monitoring.',
         'services.s2Title': 'Physical Therapy',
@@ -62,6 +81,8 @@ const i18n = {
         'services.s5Desc': 'Airway management, nebulizer treatments, oxygen saturation tracking, and pulmonary care.',
         'services.s6Title': 'Developmental Play',
         'services.s6Desc': 'Age-appropriate social, cognitive, and sensory enrichment in a safe, joyful group space.',
+        'services.ctaTitle': 'Ready to check eligibility or tour our center?',
+        'services.ctaDesc': 'Our team helps verify your insurance and coordinate with your pediatrician.',
 
         'eligibility.summary': 'Who qualifies for StartCare PPEC? (Ages 0–20)',
         'eligibility.intro': 'Children from birth to age 20 with a physician prescription for ongoing skilled nursing or medical supervision may qualify, including those with:',
@@ -73,17 +94,6 @@ const i18n = {
         'eligibility.c6': 'Feeding Tubes (G/NG)',
         'eligibility.c7': 'Tracheostomy Care',
         'eligibility.c8': 'Developmental Delays',
-
-        'steps.kicker': 'Getting Started',
-        'steps.title': 'From First Call to Welcome Day',
-        'steps.s1Title': 'Connect & Tour',
-        'steps.s1Desc': 'Call, message on WhatsApp, or visit our Sarasota center. Ask anything about care or insurance.',
-        'steps.s2Title': 'Records & Assessment',
-        'steps.s2Desc': 'We gather medical records with your permission and complete a gentle nursing intake assessment.',
-        'steps.s3Title': 'Care Plan & Doctor Sign-Off',
-        'steps.s3Desc': 'Our RN drafts an individualized Plan of Care and coordinates directly with your pediatrician.',
-        'steps.s4Title': 'Approval & Start Date',
-        'steps.s4Desc': "We submit authorizations to Medicaid or your health plan and schedule your child's first day.",
 
         'contact.kicker': 'Talk With Us',
         'contact.title': 'Questions about insurance or enrollment?',
@@ -117,8 +127,10 @@ const i18n = {
     },
 
     es: {
-        '_meta.title': 'StartCare PPEC | Guía Minimalista para Familias — Sarasota, FL',
-        '_meta.description': 'Centro médico pediátrico licenciado (PPEC) en Sarasota, FL. Enfermería especializada, terapias y apoyo paso a paso con Medicaid y seguros para familias. Inglés, Español y Portugués.',
+        '_meta.title.home': 'StartCare PPEC | Guía Minimalista para Familias — Sarasota, FL',
+        '_meta.title.services': 'Servicios y Elegibilidad | StartCare PPEC — Sarasota, FL',
+        '_meta.title.contact': 'Contacto y Visitas | StartCare PPEC — Sarasota, FL',
+        '_meta.description': 'Centro médico pediátrico licenciado (PPEC) en Sarasota, FL. Enfermería especializada, terapias y apoyo con Medicaid y seguros para familias.',
         'a11y.skip': 'Ir al contenido principal',
         'menu.tapHint': 'Menú',
         'menu.close': 'Cerrar',
@@ -129,12 +141,12 @@ const i18n = {
         'nav.eligibility': 'Elegibilidad',
         'nav.steps': 'Admisión',
         'nav.contact': 'Contacto',
+        'nav.backHome': '← Volver al Inicio',
 
-        'hero.eyebrow': 'Sarasota, FL · English · Español · Português',
         'hero.title': 'Cuidado médico pediátrico y terapias, más simple para tu familia.',
         'hero.lead': 'Centro PPEC con licencia estatal que ofrece enfermería especializada, terapias integradas y acompañamiento con el seguro médico para niños de 0 a 20 años.',
         'hero.ctaPrimary': 'Agendar Visita',
-        'hero.ctaSecondary': 'Seguro y Cobertura',
+        'hero.ctaServices': 'Ver Servicios',
         'hero.fact1Label': 'Cobertura',
         'hero.fact1Val': 'Medicaid y Planes',
         'hero.fact2Label': 'Equipo',
@@ -145,23 +157,40 @@ const i18n = {
         'hero.slide2': 'Actividades de desarrollo seguras junto a otros niños',
         'hero.slide3': 'Terapia física, ocupacional, del habla y respiratoria en un solo lugar',
 
-        'families.kicker': 'Para Familias y Seguros',
-        'families.title': 'Te ayudamos con el seguro para que tu hijo acceda al cuidado.',
-        'families.desc': 'Los trámites nunca deben ser un obstáculo entre un niño y su atención médica. Como centro PPEC licenciado en Florida, acompañamos a los padres con la verificación de cobertura, dudas sobre Medicaid y autorizaciones médicas sin complicaciones.',
+        'families.kicker': 'Seguros y Familias',
+        'families.title': 'Te ayudamos con tu seguro.',
+        'families.desc': 'Florida Medicaid y planes elegibles suelen cubrir enfermería PPEC, terapias y transporte sin costo directo para las familias.',
         'families.calloutTag': 'Sin Costo Directo para Familias Elegibles',
-        'families.calloutText': 'Los niños que califican con Florida Medicaid o planes de cuidado administrado aprobados pueden recibir enfermería PPEC, terapias en el centro y transporte médico coordinado sin costos de bolsillo.',
-        'families.calloutLink': 'Consulta con nuestra Coordinadora por WhatsApp →',
+        'families.calloutText': 'Verificamos tu cobertura, te guiamos con Medicaid y gestionamos las autorizaciones por ti.',
+        'families.calloutLink': 'Consultar por WhatsApp →',
         'families.p1Title': 'Orientación con Medicaid y Beneficios',
-        'families.p1Desc': '¿Aún no tienes Medicaid o tienes dudas sobre waivers? Te guiamos paso a paso con solicitudes, renovaciones y beneficios.',
+        'families.p1Desc': 'Guía paso a paso con solicitudes de Medicaid, renovaciones y dudas sobre waivers.',
         'families.p2Title': 'Gestionamos las Autorizaciones',
-        'families.p2Desc': 'Nuestro equipo de admisiones coordina directamente con tu pediatra y tu aseguradora para solicitar órdenes y aprobar el servicio.',
+        'families.p2Desc': 'Coordinamos directamente con tu pediatra y tu plan de salud para aprobar el servicio.',
         'families.p3Title': 'Transporte Médico Coordinado',
-        'families.p3Desc': 'Traslados diarios seguros y confiables coordinados para familias elegibles, facilitando la rutina de cada día.',
-        'families.p4Title': 'Atención en Tu Idioma',
-        'families.p4Desc': 'Comunicación clara y orientación familiar en inglés, español y portugués para que siempre te sientas acompañado.',
+        'families.p3Desc': 'Traslados diarios seguros y coordinados para familias elegibles desde y hacia el centro.',
+
+        'steps.kicker': 'Cómo Empezar',
+        'steps.title': 'De la Primera Llamada al Día de Bienvenida',
+        'steps.s1Title': 'Contáctanos y Visítanos',
+        'steps.s1Desc': 'Llámanos, escribe por WhatsApp o visita el centro en Sarasota para resolver dudas.',
+        'steps.s2Title': 'Historial y Evaluación',
+        'steps.s2Desc': 'Con tu permiso reunimos el historial clínico y hacemos una evaluación de enfermería.',
+        'steps.s3Title': 'Plan de Cuidado y Pediatra',
+        'steps.s3Desc': 'Nuestra RN diseña un plan personalizado y coordina la firma con tu pediatra.',
+        'steps.s4Title': 'Aprobación e Inicio',
+        'steps.s4Desc': 'Enviamos las autorizaciones al seguro y coordinamos el primer día de tu hijo.',
+
+        'homeLinks.servicesKicker': 'Atención Clínica',
+        'homeLinks.servicesTitle': 'Ver Servicios y Elegibilidad →',
+        'homeLinks.servicesDesc': 'Enfermería, terapia física, ocupacional, del habla, respiratoria y requisitos.',
+        'homeLinks.contactKicker': 'Siguiente Paso',
+        'homeLinks.contactTitle': 'Contacto y Agendar Visita →',
+        'homeLinks.contactDesc': 'Escríbenos por WhatsApp, correo electrónico o consulta cómo llegar en Sarasota.',
 
         'services.kicker': 'Todo Bajo un Mismo Techo',
         'services.title': 'Servicios Clínicos y Terapias',
+        'services.pageDesc': 'Enfermería pediátrica coordinada, terapias y apoyo al desarrollo adaptados al plan médico de cada niño.',
         'services.s1Title': 'Enfermería Especializada',
         'services.s1Desc': 'Cuidado continuo por RN y LPN: medicamentos, sondas de alimentación, traqueostomía, oxígeno y control de convulsiones.',
         'services.s2Title': 'Terapia Física',
@@ -174,6 +203,8 @@ const i18n = {
         'services.s5Desc': 'Manejo de vías aéreas, nebulizaciones, monitoreo de oxígeno y protocolos pulmonares.',
         'services.s6Title': 'Juego y Desarrollo',
         'services.s6Desc': 'Estimulación social, cognitiva y sensorial adaptada a cada edad en un ambiente seguro y alegre.',
+        'services.ctaTitle': '¿Listo para verificar elegibilidad o visitar el centro?',
+        'services.ctaDesc': 'Nuestro equipo verifica tu seguro y coordina directamente con tu pediatra.',
 
         'eligibility.summary': '¿Quiénes califican para StartCare PPEC? (0 a 20 años)',
         'eligibility.intro': 'Los niños desde recién nacidos hasta los 20 años con orden médica para enfermería especializada o supervisión clínica continua pueden calificar, incluyendo:',
@@ -185,17 +216,6 @@ const i18n = {
         'eligibility.c6': 'Sondas de Alimentación (G/NG)',
         'eligibility.c7': 'Cuidado de Traqueostomía',
         'eligibility.c8': 'Retrasos del Desarrollo',
-
-        'steps.kicker': 'Cómo Empezar',
-        'steps.title': 'De la Primera Llamada al Día de Bienvenida',
-        'steps.s1Title': 'Contáctanos y Visítanos',
-        'steps.s1Desc': 'Llámanos, escribe por WhatsApp o agenda una visita en Sarasota para resolver dudas sobre cuidado o seguros.',
-        'steps.s2Title': 'Historial y Evaluación',
-        'steps.s2Desc': 'Con tu autorización reunimos el historial clínico y realizamos una evaluación inicial de enfermería.',
-        'steps.s3Title': 'Plan de Cuidado y Firma Médica',
-        'steps.s3Desc': 'Nuestra enfermera registrada diseña el plan personalizado y coordina la firma con tu pediatra.',
-        'steps.s4Title': 'Aprobación e Inicio',
-        'steps.s4Desc': 'Enviamos las autorizaciones a Medicaid o a tu seguro y coordinamos el primer día de tu hijo.',
 
         'contact.kicker': 'Hablemos',
         'contact.title': '¿Dudas sobre seguros o inscripción?',
@@ -229,8 +249,10 @@ const i18n = {
     },
 
     pt: {
-        '_meta.title': 'StartCare PPEC | Guia Minimalista para Famílias — Sarasota, FL',
-        '_meta.description': 'Centro pediátrico licenciado (PPEC) em Sarasota, FL. Enfermagem especializada, terapias e apoio completo com Medicaid e planos de saúde para famílias. Inglês, Espanhol e Português.',
+        '_meta.title.home': 'StartCare PPEC | Guia Minimalista para Famílias — Sarasota, FL',
+        '_meta.title.services': 'Serviços e Elegibilidade | StartCare PPEC — Sarasota, FL',
+        '_meta.title.contact': 'Contato e Visitas | StartCare PPEC — Sarasota, FL',
+        '_meta.description': 'Centro pediátrico licenciado (PPEC) em Sarasota, FL. Enfermagem especializada, terapias e orientação com Medicaid e planos de saúde para famílias.',
         'a11y.skip': 'Ir para o conteúdo principal',
         'menu.tapHint': 'Menu',
         'menu.close': 'Fechar',
@@ -241,12 +263,12 @@ const i18n = {
         'nav.eligibility': 'Elegibilidade',
         'nav.steps': 'Admissão',
         'nav.contact': 'Contato',
+        'nav.backHome': '← Voltar ao Início',
 
-        'hero.eyebrow': 'Sarasota, FL · English · Español · Português',
         'hero.title': 'Cuidado médico pediátrico e terapias, simples para sua família.',
         'hero.lead': 'Centro PPEC licenciado pelo estado com enfermagem especializada, terapias integradas e orientação prática com seguro de saúde para crianças de 0 a 20 anos.',
         'hero.ctaPrimary': 'Agendar Visita',
-        'hero.ctaSecondary': 'Seguro e Cobertura',
+        'hero.ctaServices': 'Ver Serviços',
         'hero.fact1Label': 'Cobertura',
         'hero.fact1Val': 'Medicaid e Planos',
         'hero.fact2Label': 'Equipe',
@@ -257,23 +279,40 @@ const i18n = {
         'hero.slide2': 'Atividades de desenvolvimento seguras com outras crianças',
         'hero.slide3': 'Fisioterapia, terapia ocupacional, fonoaudiologia e cuidado respiratório no local',
 
-        'families.kicker': 'Para Famílias e Seguros',
-        'families.title': 'Ajudamos sua família com o seguro para garantir o atendimento.',
-        'families.desc': 'A burocracia nunca deve impedir uma criança de receber cuidados médicos especializados. Como centro PPEC licenciado na Flórida, orientamos os pais na verificação de cobertura, dúvidas sobre o Medicaid e autorizações médicas sem estresse.',
+        'families.kicker': 'Seguros e Famílias',
+        'families.title': 'Ajudamos com o seu seguro.',
+        'families.desc': 'O Florida Medicaid e planos elegíveis geralmente cobrem enfermagem PPEC, terapias e transporte sem custo direto às famílias.',
         'families.calloutTag': 'Sem Custo Direto para Famílias Elegíveis',
-        'families.calloutText': 'Crianças elegíveis com Florida Medicaid ou planos gerenciados aprovados podem receber enfermagem PPEC, terapias no centro e transporte médico coordenado sem despesas diretas para a família.',
-        'families.calloutLink': 'Fale com nossa Coordenadora no WhatsApp →',
+        'families.calloutText': 'Verificamos sua cobertura, orientamos no Medicaid e cuidamos das autorizações por você.',
+        'families.calloutLink': 'Perguntar no WhatsApp →',
         'families.p1Title': 'Orientação sobre Medicaid e Benefícios',
-        'families.p1Desc': 'Ainda não tem Medicaid ou tem dúvidas sobre waivers? Ajudamos sua família em solicitações, renovações e opções de cobertura.',
+        'families.p1Desc': 'Ajuda passo a passo com solicitações do Medicaid, renovações e dúvidas sobre waivers.',
         'families.p2Title': 'Cuidamos das Autorizações',
-        'families.p2Desc': 'Nossa equipe fala diretamente com o pediatra e com o plano de saúde para solicitar prescrições e acompanhar a aprovação.',
+        'families.p2Desc': 'Falamos diretamente com o pediatra e o plano de saúde para obter as aprovações.',
         'families.p3Title': 'Transporte Médico Coordenado',
-        'families.p3Desc': 'Transporte diário seguro e confiável coordenado para famílias elegíveis, trazendo tranquilidade para a sua rotina.',
-        'families.p4Title': 'Atendimento no Seu Idioma',
-        'families.p4Desc': 'Comunicação clara e apoio às famílias em inglês, espanhol e português para que você se sinta sempre acolhido.',
+        'families.p3Desc': 'Transporte diário seguro e coordenado para famílias elegíveis até o centro.',
+
+        'steps.kicker': 'Como Começar',
+        'steps.title': 'Do Primeiro Contato ao Dia de Boas-Vindas',
+        'steps.s1Title': 'Converse e Visite',
+        'steps.s1Desc': 'Ligue, chame no WhatsApp ou visite nosso centro em Sarasota para tirar dúvidas.',
+        'steps.s2Title': 'Histórico e Avaliação',
+        'steps.s2Desc': 'Com sua autorização pedimos o histórico médico e fazemos uma avaliação de enfermagem.',
+        'steps.s3Title': 'Plano de Cuidado e Pediatra',
+        'steps.s3Desc': 'Nossa RN cria o Plano de Cuidado individualizado e coordena com o pediatra.',
+        'steps.s4Title': 'Aprovação e Início',
+        'steps.s4Desc': 'Enviamos as autorizações ao seguro e agendamos o primeiro dia da criança.',
+
+        'homeLinks.servicesKicker': 'Cuidado Clínico',
+        'homeLinks.servicesTitle': 'Ver Serviços e Elegibilidade →',
+        'homeLinks.servicesDesc': 'Enfermagem, fisioterapia, terapia ocupacional, fonoaudiologia, respiratória e requisitos.',
+        'homeLinks.contactKicker': 'Próximo Passo',
+        'homeLinks.contactTitle': 'Contato e Agendar Visita →',
+        'homeLinks.contactDesc': 'Fale conosco no WhatsApp, envie e-mail ou veja o endereço em Sarasota.',
 
         'services.kicker': 'Tudo em Um Só Lugar',
         'services.title': 'Serviços Clínicos e Terapias',
+        'services.pageDesc': 'Enfermagem pediátrica coordenada, terapias e apoio ao desenvolvimento adaptados ao plano de cada criança.',
         'services.s1Title': 'Enfermagem Especializada',
         'services.s1Desc': 'Cuidado contínuo por RN e LPN: medicações, sondas de alimentação, traqueostomia, oxigênio e monitoramento de crises.',
         'services.s2Title': 'Fisioterapia Pediátrica',
@@ -286,6 +325,8 @@ const i18n = {
         'services.s5Desc': 'Manejo de vias aéreas, nebulizações, monitoramento de saturação de oxigênio e protocolos pulmonares.',
         'services.s6Title': 'Atividades de Desenvolvimento',
         'services.s6Desc': 'Estímulo social, cognitivo e sensorial adequado a cada faixa etária em um ambiente seguro e alegre.',
+        'services.ctaTitle': 'Pronto para verificar elegibilidade ou visitar nosso centro?',
+        'services.ctaDesc': 'Nossa equipe verifica seu seguro e coordena diretamente com o pediatra.',
 
         'eligibility.summary': 'Quem pode participar da StartCare PPEC? (0 a 20 anos)',
         'eligibility.intro': 'Crianças do nascimento aos 20 anos com prescrição médica para enfermagem especializada ou supervisão clínica contínua podem ser elegíveis, incluindo casos de:',
@@ -297,17 +338,6 @@ const i18n = {
         'eligibility.c6': 'Sondas de Alimentação (G/NG)',
         'eligibility.c7': 'Cuidados com Traqueostomia',
         'eligibility.c8': 'Atrasos no Desenvolvimento',
-
-        'steps.kicker': 'Como Começar',
-        'steps.title': 'Do Primeiro Contato ao Dia de Boas-Vindas',
-        'steps.s1Title': 'Converse e Visite',
-        'steps.s1Desc': 'Ligue, envie mensagem no WhatsApp ou visite nosso centro em Sarasota para tirar dúvidas sobre cuidados ou seguro.',
-        'steps.s2Title': 'Histórico e Avaliação',
-        'steps.s2Desc': 'Com sua autorização solicitamos os registros médicos e realizamos uma avaliação inicial de enfermagem.',
-        'steps.s3Title': 'Plano de Cuidado e Pediatra',
-        'steps.s3Desc': 'Nossa enfermeira registrada cria um Plano de Cuidado individualizado e coordena a assinatura com o pediatra.',
-        'steps.s4Title': 'Aprovação e Início',
-        'steps.s4Desc': 'Enviamos tudo ao Medicaid ou ao seu plano de saúde e agendamos o primeiro dia da criança assim que aprovado.',
 
         'contact.kicker': 'Fale Conosco',
         'contact.title': 'Dúvidas sobre seguro ou matrícula?',
@@ -342,6 +372,8 @@ const i18n = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    const pageKey = document.body.getAttribute('data-page') || 'home';
+
     // 1. Dynamic Year
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -366,8 +398,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Language Management (EN / ES / PT)
-    const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
+    // 3. Dropdown Language Selector (EN / ES / PT)
+    const langDropdown = document.getElementById('langDropdown');
+    const langToggle = document.getElementById('langToggle');
+    const langMenu = document.getElementById('langMenu');
+    const langCurrent = document.getElementById('langCurrent');
+    const langOptions = document.querySelectorAll('.lang-option[data-lang]');
     const metaDesc = document.querySelector('meta[name="description"]');
     let currentLang = 'en';
 
@@ -382,6 +418,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     } catch (e) {}
 
+    function setLangMenuOpen(open) {
+        if (!langToggle || !langMenu) return;
+        langToggle.setAttribute('aria-expanded', String(open));
+        langMenu.hidden = !open;
+    }
+
     function applyLang(lang) {
         if (!i18n[lang]) return;
         currentLang = lang;
@@ -389,13 +431,15 @@ document.addEventListener('DOMContentLoaded', () => {
         try { localStorage.setItem('sc_min_lang', lang); } catch (e) {}
 
         const dict = i18n[lang];
-        if (dict['_meta.title']) document.title = dict['_meta.title'];
+        const titleKey = `_meta.title.${pageKey}`;
+        if (dict[titleKey]) document.title = dict[titleKey];
         if (metaDesc && dict['_meta.description']) {
             metaDesc.setAttribute('content', dict['_meta.description']);
         }
 
-        langButtons.forEach((btn) => {
-            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === lang));
+        if (langCurrent) langCurrent.textContent = lang.toUpperCase();
+        langOptions.forEach((opt) => {
+            opt.setAttribute('aria-checked', String(opt.getAttribute('data-lang') === lang));
         });
 
         document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -411,9 +455,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     applyLang(currentLang);
 
-    langButtons.forEach((btn) => {
-        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
-    });
+    if (langToggle && langMenu) {
+        langToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setLangMenuOpen(langMenu.hidden);
+        });
+
+        langOptions.forEach((opt) => {
+            opt.addEventListener('click', () => {
+                applyLang(opt.getAttribute('data-lang'));
+                setLangMenuOpen(false);
+                langToggle.focus();
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!langMenu.hidden && langDropdown && !langDropdown.contains(e.target)) {
+                setLangMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !langMenu.hidden) {
+                setLangMenuOpen(false);
+                langToggle.focus();
+            }
+        });
+    }
 
     // 4. Radial Logo Menu
     const radialTrigger = document.getElementById('radialTrigger');
@@ -424,6 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setRadialOpen(open) {
         if (!radialOverlay || !radialTrigger) return;
+        if (open) setLangMenuOpen(false);
         radialOverlay.classList.toggle('is-open', open);
         radialOverlay.setAttribute('aria-hidden', String(!open));
         radialTrigger.setAttribute('aria-expanded', String(open));
@@ -454,16 +523,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     radialNodes.forEach((node) => {
         node.addEventListener('click', () => {
-            const targetId = node.getAttribute('href');
+            const href = node.getAttribute('href') || '';
             setRadialOpen(false);
-            if (targetId === '#eligibility') {
+            if (href === '#eligibility') {
                 const details = document.getElementById('eligibility');
                 if (details && details.tagName === 'DETAILS') details.open = true;
             }
         });
     });
 
-    // 5. Accessible Horizontal Carousels (Scroll-Snap + Arrows + Dots)
+    // Auto-open eligibility details when navigating directly to #eligibility
+    if (window.location.hash === '#eligibility') {
+        const details = document.getElementById('eligibility');
+        if (details && details.tagName === 'DETAILS') details.open = true;
+    }
+
+    // 5. Standard Horizontal Carousels (Hero & Services)
     document.querySelectorAll('.carousel[data-carousel]').forEach((carousel) => {
         const name = carousel.getAttribute('data-carousel');
         const track = carousel.querySelector('.carousel-track');
@@ -479,9 +554,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!track || slides.length === 0) return;
 
         let activeIndex = 0;
-
-        // Build dot buttons
         const dots = [];
+
         if (dotsWrap) {
             dotsWrap.innerHTML = '';
             slides.forEach((_, idx) => {
@@ -515,7 +589,6 @@ document.addEventListener('DOMContentLoaded', () => {
         prevButtons.forEach((btn) => btn.addEventListener('click', () => scrollToSlide(activeIndex - 1)));
         nextButtons.forEach((btn) => btn.addEventListener('click', () => scrollToSlide(activeIndex + 1)));
 
-        // Keyboard navigation when track is focused
         track.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') {
                 e.preventDefault();
@@ -526,7 +599,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Sync active dot on manual touch/swipe scroll
         let scrollRaf = false;
         track.addEventListener('scroll', () => {
             if (scrollRaf) return;
@@ -548,7 +620,126 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     });
 
-    // 6. Contact Form (WhatsApp / Email Dispatch)
+    // 6. Mobile-Only Auto-Transfer Carousels (Insurance Cards & Enrollment Steps)
+    const mobileQuery = window.matchMedia('(max-width: 640px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.mobile-auto-carousel[data-mobile-carousel]').forEach((wrap) => {
+        const track = wrap.querySelector('.mobile-carousel-track');
+        const slides = Array.from(track ? track.children : []);
+        const dotsWrap = wrap.querySelector('.carousel-dots');
+        const intervalMs = Number(wrap.getAttribute('data-interval')) || 4000;
+
+        if (!track || slides.length < 2) return;
+
+        let activeIndex = 0;
+        let timerId = null;
+        let pauseTimeout = null;
+        const dots = [];
+
+        if (dotsWrap) {
+            dotsWrap.innerHTML = '';
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot';
+                dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+                dot.setAttribute('aria-selected', String(idx === 0));
+                dot.addEventListener('click', () => {
+                    goTo(idx);
+                    pauseTemporarily();
+                });
+                dotsWrap.appendChild(dot);
+                dots.push(dot);
+            });
+        }
+
+        function setDot(idx) {
+            activeIndex = Math.max(0, Math.min(idx, slides.length - 1));
+            dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === activeIndex)));
+        }
+
+        function goTo(idx) {
+            const targetIdx = (idx + slides.length) % slides.length;
+            const slide = slides[targetIdx];
+            if (!slide) return;
+            track.scrollTo({
+                left: slide.offsetLeft - track.offsetLeft,
+                behavior: 'smooth'
+            });
+            setDot(targetIdx);
+        }
+
+        function stopAuto() {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        }
+
+        function startAuto() {
+            stopAuto();
+            if (!mobileQuery.matches || reducedMotion || document.hidden) return;
+            timerId = setInterval(() => {
+                if (!mobileQuery.matches || document.hidden) {
+                    stopAuto();
+                    return;
+                }
+                goTo(activeIndex + 1);
+            }, intervalMs);
+        }
+
+        function pauseTemporarily() {
+            stopAuto();
+            clearTimeout(pauseTimeout);
+            pauseTimeout = setTimeout(startAuto, 6500);
+        }
+
+        track.addEventListener('touchstart', pauseTemporarily, { passive: true });
+        track.addEventListener('pointerdown', pauseTemporarily, { passive: true });
+
+        let raf = false;
+        track.addEventListener('scroll', () => {
+            if (!mobileQuery.matches || raf) return;
+            raf = true;
+            window.requestAnimationFrame(() => {
+                const trackLeft = track.scrollLeft + track.offsetLeft;
+                let closestIdx = 0;
+                let closestDist = Infinity;
+                slides.forEach((slide, i) => {
+                    const dist = Math.abs(slide.offsetLeft - trackLeft);
+                    if (dist < closestDist) {
+                        closestDist = dist;
+                        closestIdx = i;
+                    }
+                });
+                setDot(closestIdx);
+                raf = false;
+            });
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAuto();
+            else startAuto();
+        });
+
+        const onMediaChange = () => {
+            if (mobileQuery.matches) {
+                startAuto();
+            } else {
+                stopAuto();
+                track.scrollLeft = 0;
+                setDot(0);
+            }
+        };
+
+        if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMediaChange);
+        else mobileQuery.addListener(onMediaChange);
+
+        startAuto();
+    });
+
+    // 7. Contact Form (WhatsApp / Email Dispatch on Contact Page)
     const form = document.getElementById('contactForm');
     const statusEl = document.getElementById('formStatus');
 

@@ -421,6 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setLangMenuOpen(open) {
         if (!langToggle || !langMenu) return;
         langToggle.setAttribute('aria-expanded', String(open));
+        langMenu.classList.toggle('is-open', open);
         langMenu.hidden = !open;
     }
 
@@ -457,12 +458,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (langToggle && langMenu) {
         langToggle.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            setLangMenuOpen(langMenu.hidden);
+            const isOpen = langMenu.classList.contains('is-open');
+            setLangMenuOpen(!isOpen);
         });
 
         langOptions.forEach((opt) => {
-            opt.addEventListener('click', () => {
+            opt.addEventListener('click', (e) => {
+                e.stopPropagation();
                 applyLang(opt.getAttribute('data-lang'));
                 setLangMenuOpen(false);
                 langToggle.focus();
@@ -470,13 +474,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('click', (e) => {
-            if (!langMenu.hidden && langDropdown && !langDropdown.contains(e.target)) {
+            if (langMenu.classList.contains('is-open') && langDropdown && !langDropdown.contains(e.target)) {
                 setLangMenuOpen(false);
             }
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !langMenu.hidden) {
+            if (e.key === 'Escape' && langMenu.classList.contains('is-open')) {
                 setLangMenuOpen(false);
                 langToggle.focus();
             }

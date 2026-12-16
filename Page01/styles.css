@@ -225,9 +225,9 @@ textarea {
 }
 
 .logo-brand {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-strong);
     letter-spacing: -0.01em;
 }
@@ -361,7 +361,7 @@ textarea {
 :root[data-theme="dark"] .icon-moon { display: none; }
 
 /* ==========================================================================
-   Radial Logo Menu Overlay
+   Giant Logo Radial Menu Overlay (Options Locked to Logo.svg Outer Circles)
    ========================================================================== */
 
 .radial-overlay {
@@ -394,152 +394,136 @@ textarea {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
-    padding: 20px;
+    gap: 20px;
+    padding: 16px;
 }
 
-.radial-wheel {
-    --orbit: 132px;
-    position: relative;
-    width: calc(var(--orbit) * 2 + 104px);
-    height: calc(var(--orbit) * 2 + 104px);
+.radial-canvas {
+    width: min(88vw, 430px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: clamp(40px, 10vw, 54px);
     display: grid;
     place-items: center;
-}
-
-.radial-orbit-ring {
-    position: absolute;
-    width: calc(var(--orbit) * 2);
-    height: calc(var(--orbit) * 2);
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 255, 255, 0.28);
-    transform: scale(0.6);
+    transform: scale(0.76);
     opacity: 0;
-    transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+    transition: transform 0.36s var(--ease), opacity 0.28s var(--ease);
 }
 
-.radial-overlay.is-open .radial-orbit-ring {
+.radial-overlay.is-open .radial-canvas {
     transform: scale(1);
     opacity: 1;
 }
 
-.radial-hub {
+.radial-logo-map {
     position: relative;
-    z-index: 3;
-    width: 96px;
-    height: 96px;
+    width: 100%;
+    aspect-ratio: 360 / 367;
+}
+
+.radial-giant-logo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.radial-hub {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-strong);
     background: var(--surface);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
+    color: var(--text-strong);
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    transition: transform 0.25s var(--ease), border-color 0.2s var(--ease);
+    transition: transform 0.22s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .radial-hub:hover {
     border-color: var(--coral);
-    transform: scale(1.04);
-}
-
-.radial-hub-logo {
-    width: 46px;
-    height: 47px;
-    transition: transform 0.4s var(--ease);
-}
-
-.radial-overlay.is-open .radial-hub-logo {
-    transform: rotate(360deg);
-}
-
-.radial-hub-close {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
+    background: var(--coral);
+    color: #FFFFFF;
+    transform: translate(-50%, -50%) scale(1.06);
 }
 
 .radial-node {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    width: 92px;
-    text-align: center;
-    transform: translate(-50%, -50%) scale(0.35);
+    z-index: 3;
+    transform: translate(-50%, -50%) scale(0.4);
     opacity: 0;
-    transition:
-        transform 0.36s var(--ease),
-        opacity 0.26s var(--ease);
+    display: grid;
+    place-items: center;
+    transition: transform 0.32s var(--ease), opacity 0.24s var(--ease);
 }
 
-.radial-node[data-angle="-90"] { --dx: 0; --dy: -1; transition-delay: 0.02s; }
-.radial-node[data-angle="-30"] { --dx: 0.866; --dy: -0.5; transition-delay: 0.05s; }
-.radial-node[data-angle="30"]  { --dx: 0.866; --dy: 0.5; transition-delay: 0.08s; }
-.radial-node[data-angle="90"]  { --dx: 0; --dy: 1; transition-delay: 0.11s; }
-.radial-node[data-angle="150"] { --dx: -0.866; --dy: 0.5; transition-delay: 0.14s; }
-.radial-node[data-angle="210"] { --dx: -0.866; --dy: -0.5; transition-delay: 0.17s; }
+/* Exact SVG centroids of the 6 outer circles in Logo.svg (viewBox 360x367) */
+.radial-node[data-pos="top"]          { left: 50.16%; top: 7.73%;  transition-delay: 0.04s; }
+.radial-node[data-pos="top-right"]    { left: 87.83%; top: 29.89%; transition-delay: 0.08s; }
+.radial-node[data-pos="bottom-right"] { left: 86.58%; top: 71.72%; transition-delay: 0.12s; }
+.radial-node[data-pos="bottom"]       { left: 49.45%; top: 92.47%; transition-delay: 0.16s; }
+.radial-node[data-pos="bottom-left"]  { left: 12.05%; top: 71.70%; transition-delay: 0.20s; }
+.radial-node[data-pos="top-left"]     { left: 11.68%; top: 29.65%; transition-delay: 0.24s; }
 
 .radial-overlay.is-open .radial-node {
     opacity: 1;
-    transform: translate(
-        calc(-50% + var(--dx) * var(--orbit)),
-        calc(-50% + var(--dy) * var(--orbit))
-    ) scale(1);
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .radial-dot {
-    width: 48px;
-    height: 48px;
+    width: clamp(38px, 11vw, 48px);
+    height: clamp(38px, 11vw, 48px);
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--surface);
-    border: 2px solid transparent;
-    color: var(--navy);
-    transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+    transition: transform 0.2s var(--ease), filter 0.2s var(--ease);
 }
 
-.radial-node[data-tone="navy"] .radial-dot  { border-color: #1B3971; color: #1B3971; }
-.radial-node[data-tone="coral"] .radial-dot { border-color: #D44A36; color: #D44A36; }
-.radial-node[data-tone="blue"] .radial-dot  { border-color: #4F7CC3; color: #4F7CC3; }
-.radial-node[data-tone="sage"] .radial-dot  { border-color: #3B6852; color: #3B6852; }
+.radial-node[data-tone="navy"] .radial-dot  { background: #1B3971; color: #FFFFFF; }
+.radial-node[data-tone="blue"] .radial-dot  { background: #4F7CC3; color: #FFFFFF; }
+.radial-node[data-tone="sky"] .radial-dot   { background: #B5D0F8; color: #11264D; }
+.radial-node[data-tone="coral"] .radial-dot { background: #F2705C; color: #FFFFFF; }
+.radial-node[data-tone="sage"] .radial-dot  { background: #90B09E; color: #FFFFFF; }
+.radial-node[data-tone="lblue"] .radial-dot { background: #80B3FF; color: #11264D; }
 
-:root[data-theme="dark"] .radial-node[data-tone="navy"] .radial-dot  { border-color: #8DB6F8; color: #8DB6F8; }
-:root[data-theme="dark"] .radial-node[data-tone="coral"] .radial-dot { border-color: #F2705C; color: #F2705C; }
-:root[data-theme="dark"] .radial-node[data-tone="blue"] .radial-dot  { border-color: #6FA0EA; color: #6FA0EA; }
-:root[data-theme="dark"] .radial-node[data-tone="sage"] .radial-dot  { border-color: #9CC5B0; color: #9CC5B0; }
+.radial-node.is-current .radial-dot {
+    box-shadow: 0 0 0 3px var(--navy);
+}
 
-.radial-node.is-current .radial-dot,
 .radial-node:hover .radial-dot,
 .radial-node:focus-visible .radial-dot {
-    transform: scale(1.08);
-    background: var(--navy);
-    color: #FFFFFF;
-}
-
-:root[data-theme="dark"] .radial-node.is-current .radial-dot,
-:root[data-theme="dark"] .radial-node:hover .radial-dot,
-:root[data-theme="dark"] .radial-node:focus-visible .radial-dot {
-    background: var(--blue);
-    color: #0D1522;
+    transform: scale(1.14);
 }
 
 .radial-label {
-    font-size: 0.78rem;
-    font-weight: 600;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.74rem;
+    font-weight: 700;
     color: #FFFFFF;
-    background: rgba(16, 35, 68, 0.86);
-    padding: 3px 10px;
+    background: #11264D;
+    padding: 3px 9px;
     border-radius: var(--radius-pill);
     white-space: nowrap;
+    pointer-events: none;
+}
+
+.radial-node[data-pos="top"] .radial-label {
+    top: auto;
+    bottom: calc(100% + 5px);
 }
 
 .radial-quick-bar {
@@ -570,9 +554,9 @@ textarea {
    ========================================================================== */
 
 h1, h2, h3 {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Playfair Display', Georgia, serif;
     color: var(--text-strong);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     line-height: 1.2;
 }
 
@@ -969,7 +953,7 @@ h1, h2, h3 {
 
 .step-index {
     display: inline-block;
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--blue);
@@ -1437,33 +1421,22 @@ a.contact-row:hover .contact-row-val {
 
     .radial-stage {
         padding: 12px;
-        gap: 22px;
+        gap: 16px;
     }
 
-    .radial-wheel {
-        --orbit: 102px;
-        width: calc(var(--orbit) * 2 + 96px);
-        height: calc(var(--orbit) * 2 + 96px);
+    .radial-canvas {
+        width: min(90vw, 350px);
+        padding: 38px;
     }
 
     .radial-hub {
-        width: 78px;
-        height: 78px;
-    }
-
-    .radial-hub-logo {
-        width: 36px;
-        height: 37px;
-    }
-
-    .radial-dot {
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
     }
 
     .radial-label {
-        font-size: 0.72rem;
-        padding: 2px 8px;
+        font-size: 0.68rem;
+        padding: 2px 7px;
     }
 
     .flat-form {
@@ -1478,30 +1451,42 @@ a.contact-row:hover .contact-row-val {
 
 /* Very short landscape screens: clean 3-col grid fallback */
 @media (max-height: 460px) {
-    .radial-wheel {
+    .radial-canvas {
         width: auto;
-        height: auto;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(96px, 1fr));
-        gap: 10px;
+        aspect-ratio: auto;
+        border-radius: var(--radius);
+        padding: 16px;
     }
 
-    .radial-orbit-ring {
+    .radial-giant-logo {
         display: none;
     }
 
+    .radial-logo-map {
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(96px, 1fr));
+        gap: 12px;
+    }
+
     .radial-hub {
+        position: static;
+        transform: none;
         grid-column: 1 / -1;
         justify-self: center;
-        width: 68px;
-        height: 68px;
     }
 
     .radial-node,
     .radial-overlay.is-open .radial-node {
         position: static;
         transform: none;
-        width: auto;
+        gap: 4px;
+    }
+
+    .radial-label,
+    .radial-node[data-pos="top"] .radial-label {
+        position: static;
+        transform: none;
     }
 }
 

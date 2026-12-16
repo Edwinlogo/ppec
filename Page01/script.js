@@ -97,7 +97,7 @@ const i18n = {
 
         'contact.kicker': 'Talk With Us',
         'contact.title': 'Questions about insurance or enrollment?',
-        'contact.desc': 'Reach out directly — our team responds in English, Spanish, and Portuguese.',
+        'contact.desc': 'Reach out directly — our team is here to help your family.',
         'contact.phoneLabel': 'Phone & WhatsApp',
         'contact.emailLabel': 'Email',
         'contact.addressLabel': 'Location',
@@ -219,7 +219,7 @@ const i18n = {
 
         'contact.kicker': 'Hablemos',
         'contact.title': '¿Dudas sobre seguros o inscripción?',
-        'contact.desc': 'Escríbenos directamente: te atendemos en inglés, español y portugués.',
+        'contact.desc': 'Escríbenos directamente: nuestro equipo está aquí para ayudar a tu familia.',
         'contact.phoneLabel': 'Teléfono y WhatsApp',
         'contact.emailLabel': 'Correo Electrónico',
         'contact.addressLabel': 'Ubicación',
@@ -341,7 +341,7 @@ const i18n = {
 
         'contact.kicker': 'Fale Conosco',
         'contact.title': 'Dúvidas sobre seguro ou matrícula?',
-        'contact.desc': 'Entre em contato direto — nossa equipe atende em inglês, espanhol e português.',
+        'contact.desc': 'Entre em contato direto — nossa equipe está pronta para ajudar sua família.',
         'contact.phoneLabel': 'Telefone e WhatsApp',
         'contact.emailLabel': 'E-mail',
         'contact.addressLabel': 'Endereço',

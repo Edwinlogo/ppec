@@ -16,7 +16,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
     <!-- Preload LCP Image -->
     <link rel="preload" as="image" href="../assets/images/hero.webp" type="image/webp" fetchpriority="high">
@@ -33,7 +33,7 @@
         })();
     </script>
 
-    <link rel="stylesheet" href="styles.css?v=20261216-2">
+    <link rel="stylesheet" href="styles.css?v=20261216-3">
 </head>
 <body data-page="home">
     <a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
@@ -104,59 +104,63 @@
         </div>
     </header>
 
-    <!-- Radial Logo Menu Overlay -->
+    <!-- Giant Logo Radial Menu Overlay -->
     <div id="radialMenuOverlay" class="radial-overlay" aria-hidden="true">
         <div class="radial-backdrop" id="radialBackdrop"></div>
         <nav class="radial-stage" aria-label="Primary navigation">
-            <div class="radial-wheel" id="radialWheel">
-                <div class="radial-orbit-ring" aria-hidden="true"></div>
+            <div class="radial-canvas">
+                <div class="radial-logo-map" id="radialWheel">
+                    <img src="../assets/images/Logo.svg" alt="" width="360" height="367" class="radial-giant-logo" aria-hidden="true">
 
-                <button type="button" id="radialClose" class="radial-hub" aria-label="Close navigation menu">
-                    <img src="../assets/images/Logo.svg" alt="" width="48" height="49" class="radial-hub-logo" aria-hidden="true">
-                    <span class="radial-hub-close" data-i18n="menu.close">Close</span>
-                </button>
+                    <button type="button" id="radialClose" class="radial-hub" aria-label="Close navigation menu">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
 
-                <a href="#top" class="radial-node is-current" data-angle="-90" data-tone="navy">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.home">Home</span>
-                </a>
+                    <a href="#top" class="radial-node is-current" data-pos="top" data-tone="navy">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.home">Home</span>
+                    </a>
 
-                <a href="#families" class="radial-node" data-angle="-30" data-tone="coral">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.families">Insurance</span>
-                </a>
+                    <a href="#families" class="radial-node" data-pos="top-right" data-tone="blue">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.families">Insurance</span>
+                    </a>
 
-                <a href="services/" class="radial-node" data-angle="30" data-tone="blue">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.services">Services</span>
-                </a>
+                    <a href="services/" class="radial-node" data-pos="bottom-right" data-tone="sky">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.services">Services</span>
+                    </a>
 
-                <a href="services/#eligibility" class="radial-node" data-angle="90" data-tone="sage">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.eligibility">Eligibility</span>
-                </a>
+                    <a href="services/#eligibility" class="radial-node" data-pos="bottom" data-tone="coral">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.eligibility">Eligibility</span>
+                    </a>
 
-                <a href="#steps" class="radial-node" data-angle="150" data-tone="blue">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.steps">Enrollment</span>
-                </a>
+                    <a href="#steps" class="radial-node" data-pos="bottom-left" data-tone="sage">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.steps">Enrollment</span>
+                    </a>
 
-                <a href="contact/" class="radial-node" data-angle="210" data-tone="coral">
-                    <span class="radial-dot" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                    </span>
-                    <span class="radial-label" data-i18n="nav.contact">Contact</span>
-                </a>
+                    <a href="contact/" class="radial-node" data-pos="top-left" data-tone="lblue">
+                        <span class="radial-dot" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                        <span class="radial-label" data-i18n="nav.contact">Contact</span>
+                    </a>
+                </div>
             </div>
 
             <div class="radial-quick-bar">
@@ -355,6 +359,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=20261216-2" defer></script>
+    <script src="script.js?v=20261216-3" defer></script>
 </body>
 </html>

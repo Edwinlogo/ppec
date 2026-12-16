@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>StartCare PPEC | Minimalist Family Guide — Sarasota, FL</title>
+    <meta name="description" content="State-licensed Prescribed Pediatric Extended Care (PPEC) in Sarasota, FL. Skilled nursing, therapies, and hands-on Medicaid & insurance support for families. English, Español & Português.">
+    <meta name="theme-color" content="#1B3971">
+    <link rel="canonical" href="https://www.startcareppec.com/minimal/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/images/Logo.svg">
+    <link rel="apple-touch-icon" href="../assets/images/Logo.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.startcareppec.com/minimal/">
+    <meta property="og:site_name" content="StartCare PPEC">
+    <meta property="og:title" content="StartCare PPEC | Pediatric Care & Family Insurance Support">
+    <meta property="og:description" content="Skilled pediatric nursing, therapies, and step-by-step insurance & Medicaid guidance in Sarasota, FL. English, Español & Português.">
+    <meta property="og:image" content="https://www.startcareppec.com/assets/images/about.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Preload LCP Image -->
+    <link rel="preload" as="image" href="../assets/images/hero.webp" type="image/webp" fetchpriority="high">
+
+    <!-- Prevent Theme & Language Flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sc_min_theme') || localStorage.getItem('theme');
+                if (t === 'dark' || t === 'light') {
+                    document.documentElement.setAttribute('data-theme', t);
+                }
+                var l = localStorage.getItem('sc_min_lang');
+                if (l === 'en' || l === 'es' || l === 'pt') {
+                    document.documentElement.lang = l;
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
+
+    <!-- Minimal Flat Header with Logo Radial Menu Trigger -->
+    <header class="topbar" id="topbar">
+        <div class="container topbar-inner">
+            <button
+                type="button"
+                id="radialTrigger"
+                class="logo-menu-trigger"
+                aria-expanded="false"
+                aria-controls="radialMenuOverlay"
+                aria-haspopup="true"
+                aria-label="Open navigation menu"
+            >
+                <span class="logo-ring" aria-hidden="true">
+                    <img src="../assets/images/Logo.svg" alt="" width="34" height="35" class="logo-mark">
+                </span>
+                <span class="logo-wordmark">
+                    <span class="logo-brand">StartCare <small>PPEC</small></span>
+                    <span class="logo-hint" data-i18n="menu.tapHint">Menu</span>
+                </span>
+                <svg class="logo-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </button>
+
+            <div class="topbar-controls">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                    <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+                </div>
+
+                <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch color theme" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Radial Logo Menu Overlay -->
+    <div id="radialMenuOverlay" class="radial-overlay" aria-hidden="true">
+        <div class="radial-backdrop" id="radialBackdrop"></div>
+        <nav class="radial-stage" aria-label="Primary navigation">
+            <div class="radial-wheel" id="radialWheel">
+                <div class="radial-orbit-ring" aria-hidden="true"></div>
+
+                <button type="button" id="radialClose" class="radial-hub" aria-label="Close navigation menu">
+                    <img src="../assets/images/Logo.svg" alt="" width="48" height="49" class="radial-hub-logo" aria-hidden="true">
+                    <span class="radial-hub-close" data-i18n="menu.close">Close</span>
+                </button>
+
+                <a href="#top" class="radial-node" data-angle="-90" data-tone="navy">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.home">Home</span>
+                </a>
+
+                <a href="#families" class="radial-node" data-angle="-30" data-tone="coral">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.families">Insurance</span>
+                </a>
+
+                <a href="#services" class="radial-node" data-angle="30" data-tone="blue">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.services">Services</span>
+                </a>
+
+                <a href="#eligibility" class="radial-node" data-angle="90" data-tone="sage">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.eligibility">Eligibility</span>
+                </a>
+
+                <a href="#steps" class="radial-node" data-angle="150" data-tone="blue">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.steps">Enrollment</span>
+                </a>
+
+                <a href="#contact" class="radial-node" data-angle="210" data-tone="coral">
+                    <span class="radial-dot" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    <span class="radial-label" data-i18n="nav.contact">Contact</span>
+                </a>
+            </div>
+
+            <div class="radial-quick-bar">
+                <a href="tel:+19413406868" class="radial-quick-link">+1 (941) 340-6868</a>
+                <a href="https://wa.me/19413406868" target="_blank" rel="noopener noreferrer" class="radial-quick-link radial-quick-link--accent" data-i18n="menu.whatsapp">WhatsApp Us</a>
+            </div>
+        </nav>
+    </div>
+
+    <main id="main">
+        <!-- 1. Minimal Flat Hero -->
+        <section id="top" class="hero section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow" data-i18n="hero.eyebrow">Sarasota, FL · English · Español · Português</p>
+                    <h1 class="hero-title" data-i18n="hero.title">Pediatric medical care &amp; therapies, simplified for your family.</h1>
+                    <p class="hero-lead" data-i18n="hero.lead">A state-licensed PPEC day center offering skilled nursing, integrated therapies, and hands-on insurance guidance for medically complex children ages 0–20.</p>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary" data-i18n="hero.ctaPrimary">Schedule a Visit</a>
+                        <a href="#families" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Insurance &amp; Coverage</a>
+                    </div>
+
+                    <dl class="hero-facts">
+                        <div class="fact-item">
+                            <dt data-i18n="hero.fact1Label">Coverage</dt>
+                            <dd data-i18n="hero.fact1Val">Medicaid &amp; Plans</dd>
+                        </div>
+                        <div class="fact-item">
+                            <dt data-i18n="hero.fact2Label">Care Team</dt>
+                            <dd data-i18n="hero.fact2Val">RN, LPN &amp; Therapies</dd>
+                        </div>
+                        <div class="fact-item">
+                            <dt data-i18n="hero.fact3Label">Hours</dt>
+                            <dd data-i18n="hero.fact3Val">Mon–Fri · 7 AM–6 PM</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Compact Visual Carousel in Hero/Gallery Band -->
+                <div class="hero-media">
+                    <div class="carousel" data-carousel="hero" aria-roledescription="carousel" aria-label="StartCare PPEC highlights">
+                        <div class="carousel-track" tabindex="0">
+                            <figure class="carousel-slide">
+                                <picture>
+                                    <source srcset="../assets/images/hero.webp" type="image/webp">
+                                    <img src="../assets/images/hero.png" alt="Pediatric nurse smiling warmly while caring for a young child at StartCare PPEC" width="640" height="640" fetchpriority="high" decoding="async">
+                                </picture>
+                                <figcaption data-i18n="hero.slide1">Compassionate RN &amp; LPN supervision every day</figcaption>
+                            </figure>
+                            <figure class="carousel-slide">
+                                <picture>
+                                    <source srcset="../assets/images/about.webp" type="image/webp">
+                                    <img src="../assets/images/about.jpg" alt="Children and caregiver gathered around the StartCare PPEC learning table" width="1200" height="764" loading="lazy" decoding="async">
+                                </picture>
+                                <figcaption data-i18n="hero.slide2">Warm, safe developmental play with peers</figcaption>
+                            </figure>
+                            <figure class="carousel-slide">
+                                <picture>
+                                    <source srcset="../assets/images/service-therapy.webp" type="image/webp">
+                                    <img src="../assets/images/service-therapy.png" alt="Physical therapist guiding a joyful child during balance exercises" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                                <figcaption data-i18n="hero.slide3">Physical, occupational, speech &amp; respiratory care on site</figcaption>
+                            </figure>
+                        </div>
+                        <div class="carousel-bar">
+                            <div class="carousel-dots" aria-label="Slide navigation"></div>
+                            <div class="carousel-arrows">
+                                <button type="button" class="carousel-btn prev" aria-label="Previous slide">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <button type="button" class="carousel-btn next" aria-label="Next slide">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. For Families & Insurance Support (Inspired by PPEC family support best practices, original wording) -->
+        <section id="families" class="section section--tinted">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="families.kicker">For Families &amp; Insurance</span>
+                    <h2 class="section-title" data-i18n="families.title">We help you navigate insurance so your child gets care.</h2>
+                    <p class="section-desc" data-i18n="families.desc">Paperwork should never stand between a child and skilled medical support. As a licensed Florida PPEC center, our team guides parents through coverage checks, Medicaid questions, and physician authorizations at no extra stress.</p>
+                </div>
+
+                <div class="insurance-highlight">
+                    <div class="insurance-badge" data-i18n="families.calloutTag">No-Cost Coverage for Eligible Families</div>
+                    <p class="insurance-summary" data-i18n="families.calloutText">Qualifying children with Florida Medicaid or approved managed care plans can receive full PPEC nursing, on-site therapies, and coordinated medical transportation with zero out-of-pocket fees.</p>
+                    <a href="https://wa.me/19413406868" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="families.calloutLink">Ask our Family Coordinator on WhatsApp →</a>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="flat-card">
+                        <span class="flat-icon flat-icon--coral" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </span>
+                        <h3 data-i18n="families.p1Title">Medicaid &amp; Benefits Guidance</h3>
+                        <p data-i18n="families.p1Desc">Don't have Medicaid yet or unsure about waivers? We walk your family through applications, renewals, and benefit options.</p>
+                    </article>
+
+                    <article class="flat-card">
+                        <span class="flat-icon flat-icon--navy" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                        </span>
+                        <h3 data-i18n="families.p2Title">We Handle Authorizations</h3>
+                        <p data-i18n="families.p2Desc">Our admissions team communicates directly with your pediatrician and insurance plan to request orders and track approvals.</p>
+                    </article>
+
+                    <article class="flat-card">
+                        <span class="flat-icon flat-icon--sage" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10h4l3 3v4h-7v-7z"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </span>
+                        <h3 data-i18n="families.p3Title">Coordinated Transportation</h3>
+                        <p data-i18n="families.p3Desc">Safe, reliable daily rides coordinated for eligible families so getting to and from the center is effortless.</p>
+                    </article>
+
+                    <article class="flat-card">
+                        <span class="flat-icon flat-icon--blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 data-i18n="families.p4Title">Support in Your Language</h3>
+                        <p data-i18n="families.p4Desc">Clear communication and family education in English, Spanish, and Portuguese so you always feel heard and confident.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Carousel (Grouped images to eliminate long vertical scrolling) -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-head section-head--row">
+                    <div>
+                        <span class="section-kicker" data-i18n="services.kicker">All Under One Roof</span>
+                        <h2 class="section-title" data-i18n="services.title">Clinical &amp; Therapy Services</h2>
+                    </div>
+                    <div class="carousel-arrows carousel-arrows--inline" data-controls="services">
+                        <button type="button" class="carousel-btn prev" aria-label="Previous service">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <button type="button" class="carousel-btn next" aria-label="Next service">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="carousel carousel--cards" data-carousel="services" aria-roledescription="carousel" aria-label="Pediatric services">
+                    <div class="carousel-track" tabindex="0">
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-nursing.webp" type="image/webp">
+                                    <img src="../assets/images/service-nursing.png" alt="Pediatric nurse examining a smiling child" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s1Title">Skilled Nursing</h3>
+                                <p data-i18n="services.s1Desc">Continuous RN &amp; LPN care: medications, feeding tubes, tracheostomy, oxygen and seizure monitoring.</p>
+                            </div>
+                        </article>
+
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-therapy.webp" type="image/webp">
+                                    <img src="../assets/images/service-therapy.png" alt="Physical therapist working on balance with a child" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s2Title">Physical Therapy</h3>
+                                <p data-i18n="services.s2Desc">Play-based sessions focused on mobility, strength, balance, and gross motor milestones.</p>
+                            </div>
+                        </article>
+
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-occupational.webp" type="image/webp">
+                                    <img src="../assets/images/service-occupational.jpg" alt="Occupational therapist practicing fine motor skills with a child" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s3Title">Occupational Therapy</h3>
+                                <p data-i18n="services.s3Desc">Fine motor coordination, sensory integration, adaptive play, and everyday independence.</p>
+                            </div>
+                        </article>
+
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-speech.webp" type="image/webp">
+                                    <img src="../assets/images/service-speech.png" alt="Speech-language pathologist guiding a child with visual cards" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s4Title">Speech &amp; Feeding</h3>
+                                <p data-i18n="services.s4Desc">Communication skills, AAC device support, swallowing safety, and pediatric feeding therapy.</p>
+                            </div>
+                        </article>
+
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-respiratory.webp" type="image/webp">
+                                    <img src="../assets/images/service-respiratory.png" alt="Respiratory therapist assisting a young child" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s5Title">Respiratory Care</h3>
+                                <p data-i18n="services.s5Desc">Airway management, nebulizer treatments, oxygen saturation tracking, and pulmonary care.</p>
+                            </div>
+                        </article>
+
+                        <article class="service-slide">
+                            <div class="service-thumb">
+                                <picture>
+                                    <source srcset="../assets/images/service-developmental.webp" type="image/webp">
+                                    <img src="../assets/images/service-developmental.png" alt="Children enjoying guided developmental play" width="640" height="640" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                            <div class="service-body">
+                                <h3 data-i18n="services.s6Title">Developmental Play</h3>
+                                <p data-i18n="services.s6Desc">Age-appropriate social, cognitive, and sensory enrichment in a safe, joyful group space.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="carousel-dots carousel-dots--center" aria-label="Services pagination"></div>
+                </div>
+
+                <!-- Compact Expandable Eligibility Drawer (Keeps mobile uncluttered) -->
+                <details class="flat-disclosure" id="eligibility">
+                    <summary>
+                        <span class="disclosure-title" data-i18n="eligibility.summary">Who qualifies for StartCare PPEC? (Ages 0–20)</span>
+                        <span class="disclosure-plus" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="disclosure-body">
+                        <p data-i18n="eligibility.intro">Children from birth to age 20 with a physician prescription for ongoing skilled nursing or medical supervision may qualify, including those with:</p>
+                        <ul class="tag-list">
+                            <li data-i18n="eligibility.c1">Cerebral Palsy</li>
+                            <li data-i18n="eligibility.c2">Seizure Disorders</li>
+                            <li data-i18n="eligibility.c3">Respiratory Conditions</li>
+                            <li data-i18n="eligibility.c4">Genetic Conditions</li>
+                            <li data-i18n="eligibility.c5">Prematurity Care</li>
+                            <li data-i18n="eligibility.c6">Feeding Tubes (G/NG)</li>
+                            <li data-i18n="eligibility.c7">Tracheostomy Care</li>
+                            <li data-i18n="eligibility.c8">Developmental Delays</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 4. Simple 4-Step Admission & Insurance Flow -->
+        <section id="steps" class="section section--tinted">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-kicker" data-i18n="steps.kicker">Getting Started</span>
+                    <h2 class="section-title" data-i18n="steps.title">From First Call to Welcome Day</h2>
+                </div>
+
+                <ol class="steps-grid">
+                    <li class="step-card">
+                        <span class="step-index">01</span>
+                        <h3 data-i18n="steps.s1Title">Connect &amp; Tour</h3>
+                        <p data-i18n="steps.s1Desc">Call, message on WhatsApp, or visit our Sarasota center. Ask anything about care or insurance.</p>
+                    </li>
+                    <li class="step-card">
+                        <span class="step-index">02</span>
+                        <h3 data-i18n="steps.s2Title">Records &amp; Assessment</h3>
+                        <p data-i18n="steps.s2Desc">We gather medical records with your permission and complete a gentle nursing intake assessment.</p>
+                    </li>
+                    <li class="step-card">
+                        <span class="step-index">03</span>
+                        <h3 data-i18n="steps.s3Title">Care Plan &amp; Doctor Sign-Off</h3>
+                        <p data-i18n="steps.s3Desc">Our RN drafts an individualized Plan of Care and coordinates directly with your pediatrician.</p>
+                    </li>
+                    <li class="step-card">
+                        <span class="step-index">04</span>
+                        <h3 data-i18n="steps.s4Title">Approval &amp; Start Date</h3>
+                        <p data-i18n="steps.s4Desc">We submit authorizations to Medicaid or your health plan and schedule your child's first day.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 5. Clean Contact Section -->
+        <section id="contact" class="section">
+            <div class="container contact-layout">
+                <div class="contact-aside">
+                    <span class="section-kicker" data-i18n="contact.kicker">Talk With Us</span>
+                    <h2 class="section-title" data-i18n="contact.title">Questions about insurance or enrollment?</h2>
+                    <p class="section-desc" data-i18n="contact.desc">Reach out directly — our team responds in English, Spanish, and Portuguese.</p>
+
+                    <div class="contact-links">
+                        <a href="https://wa.me/19413406868" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <span class="contact-row-label" data-i18n="contact.phoneLabel">Phone &amp; WhatsApp</span>
+                            <span class="contact-row-val">+1 (941) 340-6868 →</span>
+                        </a>
+                        <a href="mailto:info@startcareppec.com" class="contact-row">
+                            <span class="contact-row-label" data-i18n="contact.emailLabel">Email</span>
+                            <span class="contact-row-val">info@startcareppec.com →</span>
+                        </a>
+                        <a href="https://maps.google.com/?q=1945+Northgate+Blvd,+Sarasota,+FL+34234" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <span class="contact-row-label" data-i18n="contact.addressLabel">Location</span>
+                            <span class="contact-row-val">1945 Northgate Blvd, Sarasota, FL 34234 →</span>
+                        </a>
+                        <div class="contact-row contact-row--static">
+                            <span class="contact-row-label" data-i18n="contact.hoursLabel">Hours</span>
+                            <span class="contact-row-val" data-i18n="contact.hoursVal">Monday – Friday, 7:00 AM – 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="flat-form" novalidate>
+                    <div class="field">
+                        <label for="fName" data-i18n="form.name">Full Name</label>
+                        <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Parent, guardian, or provider" data-i18n-placeholder="form.namePh">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="fPhone" data-i18n="form.phone">Phone / WhatsApp</label>
+                            <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="(941) 000-0000">
+                        </div>
+                        <div class="field">
+                            <label for="fTopic" data-i18n="form.topic">Topic</label>
+                            <select id="fTopic" name="topic">
+                                <option value="insurance" data-i18n="form.tInsurance">Insurance &amp; Medicaid Help</option>
+                                <option value="tour" data-i18n="form.tTour">Schedule a Facility Tour</option>
+                                <option value="enroll" data-i18n="form.tEnroll">Child Enrollment</option>
+                                <option value="referral" data-i18n="form.tReferral">Physician Referral</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="fMessage" data-i18n="form.message">How can we help?</label>
+                        <textarea id="fMessage" name="message" rows="3" required placeholder="Share your question or preferred time to talk (please avoid sensitive medical IDs)." data-i18n-placeholder="form.messagePh"></textarea>
+                    </div>
+
+                    <p class="form-note" data-i18n="form.privacy">For your privacy, please do not enter Medicaid or Social Security numbers here.</p>
+                    <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary" data-channel="whatsapp" data-i18n="form.sendWa">Send via WhatsApp</button>
+                        <button type="submit" class="btn btn-secondary" data-channel="email" data-i18n="form.sendEmail">Send via Email</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="../assets/images/Logo.svg" alt="" width="28" height="29" aria-hidden="true">
+                <span>StartCare PPEC · Sarasota, FL</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/startcareppec" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://wa.me/19413406868" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="../" data-i18n="footer.fullSite">Classic View</a>
+            </div>
+            <p class="footer-copy">&copy; <span id="year">2026</span> StartCare PPEC. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

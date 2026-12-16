@@ -251,3 +251,48 @@
         padding-top: calc(var(--nav-height) + 2rem);
     }
 }
+
+/* ==========================================================================
+   Compact Non-Redundant Footer for Multi-Page Page02
+   ========================================================================== */
+
+.footer--compact {
+    padding: 2.25rem 0 1.5rem;
+}
+
+.footer-compact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-compact-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+}
+
+.footer--compact .footer-logo {
+    margin-bottom: 0;
+}
+
+.footer--compact .footer-bilingual-pill {
+    margin-bottom: 0;
+}
+
+.footer--compact .footer-bottom {
+    padding-top: 1.25rem;
+}
+
+@media (max-width: 680px) {
+    .footer-compact-row,
+    .footer-compact-brand,
+    .footer--compact .footer-social {
+        justify-content: center;
+        text-align: center;
+    }
+}

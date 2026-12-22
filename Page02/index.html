@@ -285,24 +285,16 @@
         }
       }
 
-      @supports (animation-timeline: view()) {
-        .scroll-reveal {
-          animation: scrollRevealUp linear both;
-          animation-timeline: view();
-          animation-range: entry 0% cover 24%;
-        }
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
       }
 
-      @supports not (animation-timeline: view()) {
-        .scroll-reveal {
-          opacity: 0;
-          transform: translateY(24px);
-          transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .scroll-reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
@@ -2801,8 +2793,7 @@
         el.classList.add('scroll-reveal');
       });
 
-      const supportsViewTimeline = CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-      if (!supportsViewTimeline && 'IntersectionObserver' in window) {
+      if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -2810,10 +2801,10 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
 
         revealElements.forEach(function (el) { observer.observe(el); });
-      } else if (!supportsViewTimeline) {
+      } else {
         revealElements.forEach(function (el) { el.classList.add('is-visible'); });
       }
 

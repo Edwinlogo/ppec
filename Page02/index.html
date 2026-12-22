@@ -412,27 +412,40 @@
     }
 
     .brand-logo {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       text-decoration: none;
       flex-shrink: 0;
     }
 
-    .brand-logo img {
+    .logo-svg {
       width: 42px;
-      height: 42px;
+      height: 43px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
-    .brand-name {
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-name {
       font-family: var(--font-heading);
-      font-size: 1.3rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--secondary);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      color: #1B3971;
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+
+    .logo-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.34em;
+      color: #4F7CC3;
+      font-weight: 700;
+      margin-top: 2px;
       white-space: nowrap;
     }
 
@@ -726,10 +739,10 @@
     .image-frame {
       position: relative;
       background: #ffffff;
-      padding: 6px;
-      border-radius: 16px;
+      padding: 0;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(17, 37, 74, 0.12), 0 4px 10px rgba(17, 37, 74, 0.06);
+      box-shadow: 0 14px 34px rgba(17, 37, 74, 0.13), 0 4px 12px rgba(17, 37, 74, 0.06);
       border: 1px solid rgba(17, 37, 74, 0.08);
       display: block;
     }
@@ -739,7 +752,7 @@
       height: auto;
       display: block;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 24px;
     }
 
     .hero-single-img {
@@ -912,10 +925,10 @@
 
     .gallery-item {
       background: #ffffff;
-      padding: 6px;
-      border-radius: 14px;
+      padding: 8px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(17, 37, 74, 0.09), 0 2px 6px rgba(17, 37, 74, 0.05);
+      box-shadow: 0 10px 26px rgba(17, 37, 74, 0.1), 0 3px 8px rgba(17, 37, 74, 0.05);
       border: 1px solid rgba(17, 37, 74, 0.08);
       display: flex;
       flex-direction: column;
@@ -924,23 +937,30 @@
 
     .gallery-item:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(17, 37, 74, 0.13), 0 4px 10px rgba(17, 37, 74, 0.06);
+      box-shadow: 0 16px 36px rgba(17, 37, 74, 0.14), 0 4px 12px rgba(17, 37, 74, 0.06);
+    }
+
+    .gallery-img-wrap {
+      width: 100%;
+      height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .gallery-item img {
       width: 100%;
-      height: 210px;
+      height: 100%;
       object-fit: cover;
       display: block;
-      border-radius: 10px;
     }
 
     .gallery-caption {
       position: relative;
       z-index: 2;
       background: #ffffff;
-      padding: 0.65rem 0.4rem 0.35rem 0.4rem;
-      font-size: 0.86rem;
+      padding: 0.75rem 0.5rem 0.4rem 0.5rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--secondary);
       text-align: center;
@@ -1146,21 +1166,17 @@
     }
 
     .footer-brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
-    .footer-brand img {
-      width: 36px;
-      height: 36px;
-    }
-
-    .footer-brand-text {
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
+    .footer-brand .logo-name {
       color: #ffffff;
-      font-weight: 600;
+    }
+
+    .footer-brand .logo-sub {
+      color: #B5D0F8;
     }
 
     .footer-bottom {
@@ -1340,8 +1356,12 @@
       .guidance-box, .contact-info-card, .contact-action-card {
         padding: 1.35rem 1rem;
       }
-      .brand-name {
-        font-size: 1.15rem;
+      .logo-name {
+        font-size: 1.25rem;
+      }
+      .logo-svg {
+        width: 36px;
+        height: 37px;
       }
     }
   </style>
@@ -1362,9 +1382,12 @@
   <!-- Simplified Header Navigation -->
   <header class="header-nav">
     <div class="header-container">
-      <a href="#hero" class="brand-logo">
-        <img src="resources/8d-U4tL4l0q6UkKFuXj4oB.png" alt="StartCare PPEC Emblem">
-        <span class="brand-name">StartCare PPEC</span>
+      <a href="#hero" class="brand-logo" aria-label="StartCare PPEC Home">
+        <img class="logo-svg" src="../assets/images/Logo.svg?v=20261129" alt="" width="44" height="45" aria-hidden="true">
+        <span class="logo-text">
+          <span class="logo-name">StartCare</span>
+          <span class="logo-sub">P P E C</span>
+        </span>
       </a>
 
       <!-- Accessible Mobile Menu Button -->
@@ -2254,7 +2277,9 @@
 
         <div class="gallery-grid">
           <div class="gallery-item">
-            <img src="resources/8Alr5yRYMpa1Z4Gbini4Ow.png" alt="Interactive educational table setting">
+            <div class="gallery-img-wrap">
+              <img src="resources/8Alr5yRYMpa1Z4Gbini4Ow.png" alt="Interactive educational table setting">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Interactive Learning Activities</span>
               <span class="lang-es">Actividades educativas e interactivas</span>
@@ -2263,7 +2288,9 @@
           </div>
 
           <div class="gallery-item">
-            <img src="resources/auw-RaJ21vwdfZBGwqgkxT.png" alt="Pediatric physical therapy exercise">
+            <div class="gallery-img-wrap">
+              <img src="resources/auw-RaJ21vwdfZBGwqgkxT.png" alt="Pediatric physical therapy exercise">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Physical Activity &amp; Movement Area</span>
               <span class="lang-es">Área de movimiento y desarrollo físico</span>
@@ -2272,7 +2299,9 @@
           </div>
 
           <div class="gallery-item">
-            <img src="resources/8C4J3LNoroO8_efdCbokls.png" alt="Clinical assistance setup">
+            <div class="gallery-img-wrap">
+              <img src="resources/8C4J3LNoroO8_efdCbokls.png" alt="Clinical assistance setup">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Clinical Care Support</span>
               <span class="lang-es">Soporte de atención clínica</span>
@@ -2281,7 +2310,9 @@
           </div>
 
           <div class="gallery-item">
-            <img src="resources/b7S1NGddACG7hawh1-ckRM.png" alt="Developmental table exercise">
+            <div class="gallery-img-wrap">
+              <img src="resources/b7S1NGddACG7hawh1-ckRM.png" alt="Developmental table exercise">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Everyday Skill Practice</span>
               <span class="lang-es">Desarrollo de habilidades cotidianas</span>
@@ -2290,7 +2321,9 @@
           </div>
 
           <div class="gallery-item">
-            <img src="resources/9gBV-RPAfF1f4YPL9ygOmT.png" alt="Group activity area">
+            <div class="gallery-img-wrap">
+              <img src="resources/9gBV-RPAfF1f4YPL9ygOmT.png" alt="Group activity area">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Group Enrichment Area</span>
               <span class="lang-es">Espacio de actividades en grupo</span>
@@ -2299,19 +2332,15 @@
           </div>
 
           <div class="gallery-item">
-            <img src="resources/81_rFSdpiHx89O2bjxZ4a2.png" alt="Sensory materials close-up" data-alt="Close up shot of smooth polished wooden sorting blocks and soft pastel blue and coral therapy items arranged neatly on a clean white table in soft natural sunlight. Warm, calming, therapeutic detail shot with shallow depth of field. No text, signage, or lettering.">
+            <div class="gallery-img-wrap">
+              <img src="resources/81_rFSdpiHx89O2bjxZ4a2.png" alt="Sensory materials close-up" data-alt="Close up shot of smooth polished wooden sorting blocks and soft pastel blue and coral therapy items arranged neatly on a clean white table in soft natural sunlight. Warm, calming, therapeutic detail shot with shallow depth of field. No text, signage, or lettering.">
+            </div>
             <div class="gallery-caption">
               <span class="lang-en">Sensory Therapy Materials</span>
               <span class="lang-es">Materiales de estimulación sensorial</span>
               <span class="lang-pt">Materiais de estimulação sensorial</span>
             </div>
           </div>
-        </div>
-
-        <div class="gallery-disclaimer">
-          <span class="lang-en">Illustrative images. Actual facility and team photos coming soon.</span>
-          <span class="lang-es">Imágenes ilustrativas. Próximamente fotografías reales de nuestras instalaciones y equipo.</span>
-          <span class="lang-pt">Imagens ilustrativas. Em breve, fotos reais das nossas instalações e equipe.</span>
         </div>
       </div>
     </section>
@@ -2576,7 +2605,12 @@
                   <span class="lang-es">Dirección del Centro</span>
                   <span class="lang-pt">Endereço do Centro</span>
                 </h4>
-                <p>1945 Northgate Blvd<br>Sarasota, FL 34234, US</p>
+                <p>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=1945+Northgate+Blvd,+Sarasota,+FL+34234,+US" target="_blank" rel="noopener">
+                    1945 Northgate Blvd<br>Sarasota, FL 34234, US
+                    <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; margin-left: 0.3rem; opacity: 0.75;"></i>
+                  </a>
+                </p>
               </div>
             </div>
 
@@ -2707,13 +2741,16 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
-          <img src="resources/8d-U4tL4l0q6UkKFuXj4oB.png" alt="StartCare PPEC Emblem">
-          <div class="footer-brand-text">StartCare PPEC</div>
+          <img class="logo-svg" src="../assets/images/Logo.svg?v=20261129" alt="" width="42" height="43" aria-hidden="true">
+          <span class="logo-text">
+            <span class="logo-name">StartCare</span>
+            <span class="logo-sub">P P E C</span>
+          </span>
         </div>
         <div style="font-size: 0.9rem; color: rgba(255,255,255,0.85);">
-          <span class="lang-en">State-Licensed Pediatric Medical Day Center • 1945 Northgate Blvd, Sarasota, FL 34234</span>
-          <span class="lang-es">Centro de atención médica diurna licenciado por el estado • 1945 Northgate Blvd, Sarasota, FL 34234</span>
-          <span class="lang-pt">Centro de cuidados pediátricos diurnos licenciado pelo estado • 1945 Northgate Blvd, Sarasota, FL 34234</span>
+          <span class="lang-en">State-Licensed Pediatric Medical Day Center • <a href="https://www.google.com/maps/search/?api=1&amp;query=1945+Northgate+Blvd,+Sarasota,+FL+34234,+US" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;">1945 Northgate Blvd, Sarasota, FL 34234</a></span>
+          <span class="lang-es">Centro de atención médica diurna licenciado por el estado • <a href="https://www.google.com/maps/search/?api=1&amp;query=1945+Northgate+Blvd,+Sarasota,+FL+34234,+US" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;">1945 Northgate Blvd, Sarasota, FL 34234</a></span>
+          <span class="lang-pt">Centro de cuidados pediátricos diurnos licenciado pelo estado • <a href="https://www.google.com/maps/search/?api=1&amp;query=1945+Northgate+Blvd,+Sarasota,+FL+34234,+US" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;">1945 Northgate Blvd, Sarasota, FL 34234</a></span>
         </div>
       </div>
 

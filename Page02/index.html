@@ -2770,10 +2770,23 @@
 
   <script>
     (function () {
-      // 1. Unified Language Dropdown
+      // 1. Unified Language Dropdown + Dynamic Page Title
       const langDropdown = document.getElementById('langDropdown');
       const langDropdownBtn = document.getElementById('langDropdownBtn');
       const langRadios = document.querySelectorAll('input[name="site-lang"]');
+      const pageTitles = {
+        en: 'StartCare PPEC | Specialized Pediatric Day Care in Sarasota, FL',
+        es: 'StartCare PPEC | Atención Pediátrica Diurna Especializada en Sarasota, FL',
+        pt: 'StartCare PPEC | Cuidados Pediátricos Diurnos Especializados em Sarasota, FL'
+      };
+
+      function applyLanguageMeta(lang) {
+        if (!lang) return;
+        document.documentElement.lang = lang;
+        if (pageTitles[lang]) {
+          document.title = pageTitles[lang];
+        }
+      }
 
       if (langDropdown && langDropdownBtn) {
         langDropdownBtn.addEventListener('click', function (e) {
@@ -2788,7 +2801,7 @@
             langDropdownBtn.setAttribute('aria-expanded', 'false');
             const lang = opt.getAttribute('data-lang');
             if (lang) {
-              document.documentElement.lang = lang;
+              applyLanguageMeta(lang);
               try { localStorage.setItem('startcare-lang', lang); } catch (_) {}
             }
           });
@@ -2809,7 +2822,7 @@
           const radio = document.getElementById('lang-' + savedLang);
           if (radio) {
             radio.checked = true;
-            document.documentElement.lang = savedLang;
+            applyLanguageMeta(savedLang);
           }
         }
       } catch (_) {}
@@ -2817,7 +2830,7 @@
       langRadios.forEach(function (r) {
         r.addEventListener('change', function () {
           if (r.checked) {
-            document.documentElement.lang = r.id.replace('lang-', '');
+            applyLanguageMeta(r.id.replace('lang-', ''));
           }
         });
       });

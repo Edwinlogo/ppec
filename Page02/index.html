@@ -134,37 +134,102 @@
       display: grid !important;
     }
 
-    /* Language Switcher Control */
-    .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.2rem;
-      background-color: rgba(17, 37, 74, 0.05);
-      border: 1px solid rgba(17, 37, 74, 0.12);
-      padding: 0.3rem 0.6rem;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      user-select: none;
+    /* Language Switcher Dropdown Control */
+    .lang-dropdown {
+      position: relative;
       flex-shrink: 0;
     }
 
-    .lang-opt {
+    .lang-dropdown-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(17, 37, 74, 0.05);
+      border: 1px solid rgba(17, 37, 74, 0.14);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--secondary);
       cursor: pointer;
-      color: var(--text-muted);
+      user-select: none;
       transition: all 0.2s ease;
-      padding: 0.15rem 0.4rem;
-      border-radius: 12px;
+      min-height: 38px;
     }
 
-    .lang-opt:hover {
+    .lang-dropdown-btn:hover,
+    .lang-dropdown.open .lang-dropdown-btn {
+      border-color: var(--primary);
+      background-color: rgba(212, 74, 54, 0.06);
       color: var(--primary);
     }
 
-    .lang-divider {
-      color: rgba(17, 37, 74, 0.25);
-      font-weight: 400;
-      font-size: 0.75rem;
+    .lang-dropdown-btn .fa-globe {
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .lang-dropdown-btn .lang-chevron {
+      font-size: 0.7rem;
+      transition: transform 0.2s ease;
+    }
+
+    .lang-dropdown.open .lang-dropdown-btn .lang-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 165px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      padding: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 400;
+    }
+
+    .lang-dropdown.open .lang-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .lang-dropdown-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-dropdown-option:hover {
+      background-color: var(--bg-light);
+      color: var(--primary);
+    }
+
+    .lang-dropdown-option .lang-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(17, 37, 74, 0.07);
+      color: var(--text-muted);
     }
 
     #lang-en:checked ~ header .opt-en,
@@ -172,7 +237,73 @@
     #lang-pt:checked ~ header .opt-pt {
       color: var(--primary);
       font-weight: 700;
-      background-color: rgba(212, 74, 54, 0.12);
+      background-color: rgba(212, 74, 54, 0.1);
+    }
+
+    #lang-en:checked ~ header .opt-en .lang-code,
+    #lang-es:checked ~ header .opt-es .lang-code,
+    #lang-pt:checked ~ header .opt-pt .lang-code {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Scroll-Driven Progress Bar & Reveal Animations */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), #e8725f);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 500;
+      pointer-events: none;
+    }
+
+    @keyframes scrollProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes scrollRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .scroll-progress-bar {
+          animation: scrollProgress linear both;
+          animation-timeline: scroll(root);
+        }
+      }
+
+      @supports (animation-timeline: view()) {
+        .scroll-reveal {
+          animation: scrollRevealUp linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 24%;
+        }
+      }
+
+      @supports not (animation-timeline: view()) {
+        .scroll-reveal {
+          opacity: 0;
+          transform: translateY(24px);
+          transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scroll-reveal.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
     }
 
     /* Typography */
@@ -1050,14 +1181,14 @@
         z-index: 350;
       }
 
-      #nav-toggle:checked ~ .header-container .nav-links-wrapper {
+      #nav-toggle:checked ~ .header-nav .nav-links-wrapper {
         display: flex;
       }
 
-      #nav-toggle:checked ~ .header-container .nav-toggle-label .icon-open {
+      #nav-toggle:checked ~ .header-nav .nav-toggle-label .icon-open {
         display: none;
       }
-      #nav-toggle:checked ~ .header-container .nav-toggle-label .icon-close {
+      #nav-toggle:checked ~ .header-nav .nav-toggle-label .icon-close {
         display: inline-block;
       }
 
@@ -1097,9 +1228,14 @@
         font-size: 0.95rem;
       }
 
-      .lang-switcher {
+      .lang-dropdown {
         align-self: flex-start;
         margin-top: 0.25rem;
+      }
+
+      .lang-dropdown-menu {
+        left: 0;
+        right: auto;
       }
 
       .nav-contact-btn {
@@ -1185,6 +1321,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Pure CSS Language Toggle Controls (Hidden Radio Inputs) -->
   <input type="radio" name="site-lang" id="lang-en" class="lang-radio" checked>
@@ -1325,14 +1464,29 @@
           </ul>
         </nav>
         
-        <!-- Compact Language Switcher Control -->
-        <div class="lang-switcher" title="Switch Language / Cambiar Idioma / Alterar Idioma">
-          <i class="fa-solid fa-globe" style="font-size: 0.75rem; color: var(--secondary); margin-right: 0.1rem;"></i>
-          <label for="lang-en" class="lang-opt opt-en">EN</label>
-          <span class="lang-divider">|</span>
-          <label for="lang-es" class="lang-opt opt-es">ES</label>
-          <span class="lang-divider">|</span>
-          <label for="lang-pt" class="lang-opt opt-pt">PT</label>
+        <!-- Unified Language Dropdown Control -->
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-dropdown-btn" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <i class="fa-solid fa-globe"></i>
+            <span class="lang-en">EN</span>
+            <span class="lang-es">ES</span>
+            <span class="lang-pt">PT</span>
+            <i class="fa-solid fa-chevron-down lang-chevron"></i>
+          </button>
+          <div class="lang-dropdown-menu" role="listbox" aria-label="Language options">
+            <label for="lang-en" class="lang-dropdown-option opt-en" data-lang="en">
+              <span>English</span>
+              <span class="lang-code">EN</span>
+            </label>
+            <label for="lang-es" class="lang-dropdown-option opt-es" data-lang="es">
+              <span>Español</span>
+              <span class="lang-code">ES</span>
+            </label>
+            <label for="lang-pt" class="lang-dropdown-option opt-pt" data-lang="pt">
+              <span>Português</span>
+              <span class="lang-code">PT</span>
+            </label>
+          </div>
         </div>
 
         <!-- Single Header Contact Button -->
@@ -2551,5 +2705,132 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      // 1. Unified Language Dropdown
+      const langDropdown = document.getElementById('langDropdown');
+      const langDropdownBtn = document.getElementById('langDropdownBtn');
+      const langRadios = document.querySelectorAll('input[name="site-lang"]');
+
+      if (langDropdown && langDropdownBtn) {
+        langDropdownBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = langDropdown.classList.toggle('open');
+          langDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        langDropdown.querySelectorAll('.lang-dropdown-option').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            langDropdown.classList.remove('open');
+            langDropdownBtn.setAttribute('aria-expanded', 'false');
+            const lang = opt.getAttribute('data-lang');
+            if (lang) {
+              document.documentElement.lang = lang;
+              try { localStorage.setItem('startcare-lang', lang); } catch (_) {}
+            }
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!langDropdown.contains(e.target)) {
+            langDropdown.classList.remove('open');
+            langDropdownBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Restore saved language if present
+      try {
+        const savedLang = localStorage.getItem('startcare-lang');
+        if (savedLang) {
+          const radio = document.getElementById('lang-' + savedLang);
+          if (radio) {
+            radio.checked = true;
+            document.documentElement.lang = savedLang;
+          }
+        }
+      } catch (_) {}
+
+      langRadios.forEach(function (r) {
+        r.addEventListener('change', function () {
+          if (r.checked) {
+            document.documentElement.lang = r.id.replace('lang-', '');
+          }
+        });
+      });
+
+      // 2. Mobile Hamburger Menu: auto-close on link click & Escape
+      const navToggle = document.getElementById('nav-toggle');
+      const navLinks = document.querySelectorAll('.nav-links-wrapper a');
+      if (navToggle) {
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            navToggle.checked = false;
+          });
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            navToggle.checked = false;
+            if (langDropdown) {
+              langDropdown.classList.remove('open');
+              if (langDropdownBtn) langDropdownBtn.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      }
+
+      // 3. Scroll-Driven Animations (native CSS animation-timeline + JS fallback)
+      const revealSelectors = [
+        'main > section:not(#hero) .guidance-box',
+        'main > section:not(#hero) .guidance-step-card',
+        'main > section:not(#hero) .need-card',
+        'main > section:not(#hero) .gallery-item',
+        'main > section:not(#hero) .faq-item',
+        'main > section:not(#hero) .pro-card',
+        'main > section:not(#hero) .contact-info-card',
+        'main > section:not(#hero) .contact-action-card',
+        'main > section:not(#hero) .image-frame',
+        'main > section:not(#hero) .comm-disclaimer-box',
+        'main > section:not(#hero) .feature-split > div',
+        'main > section:not(#hero) h2'
+      ];
+
+      const revealElements = document.querySelectorAll(revealSelectors.join(','));
+      revealElements.forEach(function (el) {
+        el.classList.add('scroll-reveal');
+      });
+
+      const supportsViewTimeline = CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+      if (!supportsViewTimeline && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(function (el) { observer.observe(el); });
+      } else if (!supportsViewTimeline) {
+        revealElements.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Scroll progress bar fallback for browsers without animation-timeline: scroll()
+      const supportsScrollTimeline = CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+      const progressBar = document.querySelector('.scroll-progress-bar');
+      if (!supportsScrollTimeline && progressBar) {
+        const updateProgress = function () {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+          progressBar.style.transform = 'scaleX(' + progress + ')';
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      }
+    })();
+  </script>
 </body>
 </html>

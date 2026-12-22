@@ -988,7 +988,8 @@
       border-radius: 8px;
       border: 1px solid rgba(17, 37, 74, 0.1);
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .faq-item:hover {
@@ -1033,7 +1034,7 @@
     .faq-icon {
       color: var(--primary);
       font-size: 0.85rem;
-      transition: transform 0.25s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       margin-left: 0.5rem;
       flex-shrink: 0;
     }
@@ -2890,6 +2891,80 @@
         revealElements.forEach(function (el) { observer.observe(el); });
       } else {
         revealElements.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 4. Smooth FAQ Accordion Expand & Collapse
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && typeof Element.prototype.animate === 'function') {
+        document.querySelectorAll('.faq-item').forEach(function (details) {
+          const summary = details.querySelector('.faq-question');
+          const content = details.querySelector('.faq-answer-content');
+          if (!summary || !content) return;
+
+          let animation = null;
+          let isClosing = false;
+          let isExpanding = false;
+
+          summary.addEventListener('click', function (e) {
+            e.preventDefault();
+            details.style.overflow = 'hidden';
+
+            if (isClosing || !details.open) {
+              // Expand smoothly
+              details.style.height = details.offsetHeight + 'px';
+              details.open = true;
+              window.requestAnimationFrame(function () {
+                isExpanding = true;
+                const startHeight = details.offsetHeight + 'px';
+                const endHeight = (summary.offsetHeight + content.offsetHeight) + 'px';
+                if (animation) animation.cancel();
+
+                animation = details.animate(
+                  { height: [startHeight, endHeight] },
+                  { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                );
+                content.animate(
+                  { opacity: [0, 1], transform: ['translateY(-6px)', 'translateY(0)'] },
+                  { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                );
+
+                animation.onfinish = function () {
+                  details.style.height = '';
+                  details.style.overflow = '';
+                  animation = null;
+                  isExpanding = false;
+                  isClosing = false;
+                };
+                animation.oncancel = function () { isExpanding = false; };
+              });
+            } else if (isExpanding || details.open) {
+              // Collapse smoothly
+              isClosing = true;
+              const startHeight = details.offsetHeight + 'px';
+              const endHeight = summary.offsetHeight + 'px';
+              if (animation) animation.cancel();
+
+              animation = details.animate(
+                { height: [startHeight, endHeight] },
+                { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+              );
+              content.animate(
+                { opacity: [1, 0] },
+                { duration: 240, easing: 'ease-out' }
+              );
+
+              animation.onfinish = function () {
+                details.open = false;
+                details.style.height = '';
+                details.style.overflow = '';
+                animation = null;
+                isExpanding = false;
+                isClosing = false;
+              };
+              animation.oncancel = function () { isClosing = false; };
+            }
+          });
+        });
       }
 
       // Scroll progress bar fallback for browsers without animation-timeline: scroll()
